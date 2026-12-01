@@ -12,6 +12,7 @@ import { markPlayed } from '../progress/newgames.js';
 import { banner } from '../xmas/art.js';
 import { doorDay } from '../xmas/time.js';
 import { xmasActive } from '../xmas/theme.js';
+import { targetMark, snowThrow, throwReady, warmThrow } from '../xmas/throw.js';
 import { go } from '../core/router.js';
 import { DOORS, CATS, SCHEDULE, DOOR_BY_ID } from '../../data/xmas.js';
 
@@ -81,6 +82,7 @@ export function mount(el, { parts }) {
     const opts = h('div', { class: 'opts' });
     const after = h('div', { class: 'row', style: { justifyContent: 'center', marginTop: '8px', gap: '12px' } });
     let wrongN = 0, solved = false;
+    const mark = throwReady() ? targetMark() : null; if (mark) warmThrow();     // a snowball flies to this little target on a right answer (smooth devices only)
     const close = () => { stopSpeaking(true); ov.remove(); drawHead(); drawGrid(); };
     const nextBtn = () => {
       const here = IN_ORDER.indexOf(d);
@@ -95,7 +97,7 @@ export function mount(el, { parts }) {
         if (solved) return;
         const b = e.currentTarget;
         if (i !== 0) { sfx.wrong(); b.classList.add('try'); b.disabled = true; wrongN++; msg.textContent = t('xfWrong'); return; }
-        solved = true; sfx.hardCorrect(); b.classList.add('right'); opts.querySelectorAll('button').forEach((x) => { x.disabled = true; });
+        solved = true; sfx.hardCorrect(); b.classList.add('right'); if (mark) snowThrow(mark); opts.querySelectorAll('button').forEach((x) => { x.disabled = true; });
         let text = t('xfRight') + ' ' + q.why;
         if (!S.xmas.done[d.id]) {
           S.xmas.done[d.id] = { t: Date.now(), w: wrongN };
@@ -122,7 +124,7 @@ export function mount(el, { parts }) {
       canSpeak() ? h('button', { class: 'btn ghost small', 'data-act': 'hear', onclick: () => speak([title, ...facts].join('. ')) }, h('span', { html: icons.speaker(30) }), t('xfHear')) : null,
       d.id === 'northpole' && xmasActive() ? h('button', { class: 'btn ghost small', 'data-act': 'fly', style: { marginLeft: '8px' }, onclick: () => { stopSpeaking(true); ov.remove(); go('/world/northpole'); } }, h('span', { 'aria-hidden': 'true' }, '🎅'), t('xfFly')) : null,
       h('h3', {}, t('xfQuiz')), h('p', { class: 'muted xf-reward' }, was ? t('xfAgain') : t('xfWin', { n: REWARD.xmas.door + REWARD.xmas.quiz })),
-      h('p', { class: 'qq' }, q.q), opts, msg, after));
+      h('div', { class: 'xf-qrow' }, h('p', { class: 'qq' }, q.q), mark), opts, msg, after));
     document.body.append(ov);
     const first = ov.querySelector('.ans'); if (first) first.focus({ preventScroll: true });
   }

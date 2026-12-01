@@ -30,6 +30,8 @@
 .answers { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
 .answers.long, .answers.two { grid-template-columns: 1fr; gap: 20px; }
 .answers.two { grid-template-columns: 1fr 1fr; }
+/* phone in portrait: two columns of big words ("mammal", "Verdadero") are wider than the screen, so stack the answers (found Nov 30 2026) */
+@media (max-width: 560px) { .answers, .answers.two, .answers.long { grid-template-columns: minmax(0, 1fr); gap: 16px; } }
 .ans { all: unset; box-sizing: border-box; cursor: pointer; display: flex; align-items: center; gap: 14px; min-height: 96px; padding: 12px 18px; border: 3px solid var(--ink); border-radius: 12px; background: var(--surface); box-shadow: 0 4px 0 var(--ink); font: 700 26px/1.25 var(--font); transition: transform 80ms; }
 .ans .mark { flex: none; width: 46px; height: 46px; border-radius: 10px; border: 3px solid var(--ink); display: grid; place-items: center; background: var(--panel); font: 400 24px var(--font-display); }
 .ans:active:not([disabled]) { transform: translateY(3px); box-shadow: 0 1px 0 var(--ink); }

@@ -43,6 +43,8 @@ const fresh = () => ({
   boise: { done: {}, cats: {}, lastDay: '' },     // kept (unused since Nov 30 2026) so nothing Max earned there is lost
   // Nov 30 2026: Christmas Facts. done[doorId] = { t, w } (when it was opened, wrong tries); cats[cat] = true once every door in that topic is open; all = the 24-door bonus was paid; lastDay = day of the last paid door
   xmas: { done: {}, cats: {}, all: false, lastDay: '', gifts: {} },
+  snow: { games: 0, rounds: 0, right: 0, first: 0, best: 0, bosses: 0, arenas: {}, skin: 'classic', topic: 'mix', lastDay: '', rank: 0 },   // Snowball Fight (Nov 30 2026)
+  sled: { races: 0, wins: 0, podiums: 0, tricks: 0, hits: 0, best: {}, cups: {}, lastDay: '', pick: 0 },   // Sled Race (Nov 30 2026)
 });
 
 // One-time gifts from a grown-up, delivered with an update. Each id is given once per device, to a save that already
@@ -384,6 +386,11 @@ export function importData(text, mode = 'replace') {
     for (const [k, v] of Object.entries(o.xmas?.cats || {})) if (v) S.xmas.cats[k] = true;
     for (const [k, v] of Object.entries(o.xmas?.gifts || {})) if (!S.xmas.gifts[k]) S.xmas.gifts[k] = v;
     if (o.xmas?.all) S.xmas.all = true;
+    for (const k of ['games', 'rounds', 'right', 'first', 'best', 'bosses', 'rank']) S.snow[k] = Math.max(S.snow[k] || 0, o.snow?.[k] || 0);
+    for (const [k, v] of Object.entries(o.snow?.arenas || {})) S.snow.arenas[k] = Math.max(S.snow.arenas[k] || 0, v || 0);
+    for (const k of ['races', 'wins', 'podiums', 'tricks', 'hits']) S.sled[k] = Math.max(S.sled[k] || 0, o.sled?.[k] || 0);
+    for (const [k, v] of Object.entries(o.sled?.best || {})) if (!S.sled.best[k] || (v && v < S.sled.best[k])) S.sled.best[k] = v;
+    for (const [k, v] of Object.entries(o.sled?.cups || {})) S.sled.cups[k] = Math.max(S.sled.cups[k] || 0, v || 0);
   }
   document.documentElement.lang = S.lang;
   save(); flush();

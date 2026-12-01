@@ -1,0 +1,70 @@
+/* Snowball Fight and Sled Race (Nov 30 2026). Plain boxes around two canvases. No aspect-ratio or inset (older iPads): the stage uses the padding trick. */
+.sf { max-width: 1040px; margin: 0 auto; padding: 4px 14px 28px; }
+.sfTop { display: flex; align-items: center; gap: 12px; margin: 6px 0 10px; }
+.sfTop h1 { margin: 0; font-size: 34px; line-height: 1.1; }
+.sf h2 { margin: 16px 0 8px; font-size: 24px; } .sf h3 { margin: 10px 0 6px; font-size: 19px; color: var(--muted); }
+.sfLoading { padding: 60px 10px; text-align: center; font-size: 26px; font-weight: 800; }
+.sfHeroBox { position: relative; max-width: 760px; margin: 0 auto; }
+.sfHero { width: 100%; height: auto; display: block; border-radius: 20px; border: 3px solid var(--ink); background: #9ed8ff; }
+.sfHeroText { position: absolute; left: 0; right: 0; bottom: 0; padding: 10px 16px 12px; border-radius: 0 0 17px 17px; background: linear-gradient(0deg, rgba(10,30,50,.78), rgba(10,30,50,0)); color: #fff; }
+.sfHeroText p { margin: 0; font-size: 22px; font-weight: 800; text-shadow: 0 2px 4px rgba(0,0,0,.5); }
+.sfArenas { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; }
+.sfArena { display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 10px 8px; min-height: 96px; border-radius: 16px; border: 3px solid var(--ink); background: var(--surface); color: var(--ink); font-family: inherit; cursor: pointer; }
+.sfArena .ai { font-size: 32px; line-height: 1.1; } .sfArena strong { font-size: 18px; text-align: center; } .sfArena small { font-size: 14px; color: var(--muted); text-align: center; min-height: 18px; }
+.sfArena.on { background: var(--gold); color: #10303B; box-shadow: 0 4px 0 var(--ink); } .sfArena.on small { color: #10303B; }
+.sfArena.locked { opacity: .6; cursor: not-allowed; }
+.sfCols { display: grid; grid-template-columns: 1fr 1fr; gap: 6px 24px; }
+.sfChips { display: flex; flex-wrap: wrap; gap: 8px; }
+.sfChips .chip { font-family: inherit; color: var(--ink); cursor: pointer; font-size: 17px; min-height: 44px; }
+.sfChips .chip.on { background: var(--gold); color: #10303B; box-shadow: 0 3px 0 var(--ink); }
+.sfChips .chip.locked { opacity: .5; cursor: not-allowed; }
+.sfSkinDot { width: 28px; height: 28px; }
+.sfRank { margin: 14px 0 6px; padding: 10px 14px; border-radius: 16px; border: 2.5px solid var(--ink); background: var(--surface); display: grid; gap: 4px; }
+.sfRank .rk { font-weight: 800; font-size: 20px; } .sfRank small { font-size: 16px; color: var(--muted); }
+.sfRank .bar { height: 12px; border-radius: 8px; background: var(--panel); border: 2px solid var(--ink); overflow: hidden; } .sfRank .bar i { display: block; height: 100%; background: var(--coral); }
+.sf .btn.big { margin: 12px auto 0; display: flex; justify-content: center; gap: 10px; min-width: 260px; font-size: 26px; }
+.sfBestLine { text-align: center; margin-top: 10px; color: var(--muted); font-weight: 700; }
+/* in the game */
+.sfBar { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin: 4px 0 8px; }
+.sfRound { font-size: 20px; flex: 1; min-width: 120px; text-align: center; }
+.sfHearts { display: flex; gap: 2px; font-size: 28px; line-height: 1; } .sfHearts .hrt { color: #e0463a; text-shadow: 0 2px 0 rgba(0,0,0,.2); } .sfHearts .hrt.off { color: var(--muted); opacity: .35; text-shadow: none; }
+.sfPearls { font-weight: 900; font-size: 22px; padding: 4px 12px; border-radius: 99px; border: 2.5px solid var(--ink); background: var(--gold); color: #10303B; }
+.sfQ { display: flex; align-items: center; justify-content: center; gap: 10px; min-height: 58px; padding: 8px 14px; border-radius: 16px; border: 3px solid var(--ink); background: var(--surface); }
+.sfQtext { font-size: 26px; font-weight: 800; line-height: 1.2; text-align: center; flex: 1; }
+.sfTimer { height: 12px; margin: 8px 0; border-radius: 8px; border: 2px solid var(--ink); background: var(--panel); overflow: hidden; }
+.sfTimer i { display: block; height: 100%; width: 100%; transform-origin: 0 50%; background: #5aa7ff; }
+.sfTimer.low i { background: #e0463a; } .sfTimer.frozen i { background: #9fd6ff; }
+.sfWrap { width: 100%; width: min(100%, max(300px, calc((100vh - 330px) * 1.7778))); width: min(100%, max(300px, calc((100svh - 330px) * 1.7778))); margin: 0 auto; }
+.sfStage { position: relative; width: 100%; height: 0; padding-top: 56.25%; border-radius: 20px; overflow: hidden; border: 3px solid var(--ink); background: #bfe3ff; }
+.sfCan { position: absolute; top: 0; left: 0; width: 100%; height: 100%; display: block; touch-action: none; cursor: crosshair; -webkit-user-select: none; user-select: none; }
+.sfCard { position: absolute; left: 10px; right: 10px; top: 10px; padding: 8px 14px 10px; border-radius: 18px; border: 3px solid var(--ink); background: var(--surface); box-shadow: 0 5px 0 rgba(0,0,0,.25); animation: sfDown .25s ease-out; }
+.sfCard[hidden], .sfBanner[hidden] { display: none; }
+.sfCard p { margin: 4px 0 0; font-size: 19px; line-height: 1.28; }
+.sfCardTop { display: flex; align-items: center; gap: 10px; justify-content: space-between; font-size: 23px; } .sfCardTop .ok { color: var(--success); } .sfCardTop .no { color: var(--try); line-height: 1.2; }
+.sfCardBtns { display: flex; align-items: center; gap: 8px; flex: none; } .sfCardBtns .btn { margin: 0; min-height: 52px; padding: 0 18px; }
+.sfCard.end { top: 50%; transform: translateY(-50%); max-height: calc(100% - 20px); overflow: auto; text-align: center; animation: none; }
+.sfEnd h2 { margin: 4px 0 6px; font-size: 30px; } .sfEnd .big { font-size: 22px; font-weight: 800; margin: 4px 0; }
+.sfBonus { list-style: none; margin: 8px auto; padding: 0; max-width: 420px; display: grid; gap: 4px; } .sfBonus li { display: flex; justify-content: space-between; gap: 12px; padding: 4px 12px; border-radius: 10px; background: var(--panel); font-weight: 700; }
+.sfUp { margin: 6px 0; font-weight: 800; color: var(--try); font-size: 20px; }
+.sfEndBtns { display: flex; gap: 12px; flex-wrap: wrap; justify-content: center; margin-top: 8px; } .sfEndBtns .btn { margin: 0; }
+.sfBanner { position: absolute; left: 50%; top: 14%; transform: translateX(-50%); width: min(86%, 620px); padding: 14px 20px; border-radius: 20px; border: 3px solid var(--ink); background: #fffbe9; color: #12351f; text-align: center; display: grid; gap: 4px; box-shadow: 0 6px 0 rgba(0,0,0,.3); }
+.sfBanner.in { animation: sfBan 2.8s ease both; } .sfBanner strong { font-size: 30px; } .sfBanner span { font-size: 20px; font-weight: 700; }
+.sfRotate { display: none; text-align: center; margin-top: 8px; font-weight: 700; color: var(--muted); }
+@media (orientation: portrait) and (max-width: 560px) { .sfRotate { display: block; } .sfQtext { font-size: 20px; } .sfRound { font-size: 16px; min-width: 90px; } .sfTop h1 { font-size: 26px; } .sfCols { grid-template-columns: 1fr; } .sfCard p { font-size: 17px; } .sfHeroText p { font-size: 17px; } }
+@keyframes sfDown { from { transform: translateY(-14px); opacity: 0; } to { transform: none; opacity: 1; } }
+@keyframes sfBan { 0% { opacity: 0; transform: translateX(-50%) translateY(-20px) scale(.9); } 12% { opacity: 1; transform: translateX(-50%) scale(1); } 85% { opacity: 1; } 100% { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .sfCard, .sfBanner.in { animation: none; } }
+
+/* a phone held sideways: the picture goes on the left as big as it can be, and the question, the hearts and the timer sit beside it */
+@media (orientation: landscape) and (max-height: 520px) {
+  :root[data-game] .xlights { display: none; }
+  :root[data-game][data-xmas="1"] #screen { padding-top: 6px; }
+  .sf { padding: 0 10px 8px; } .sfTop { margin: 2px 0 6px; } .sfTop h1 { font-size: 24px; }
+  .sfBar { margin: 0 0 4px; gap: 8px; } .sfBar .btn { min-height: 44px; padding: 0 12px; font-size: 16px; } .sfRound { font-size: 16px; min-width: 90px; } .sfHearts { font-size: 22px; } .sfPearls { font-size: 17px; padding: 2px 10px; }
+  .sfQ { min-height: 40px; padding: 4px 10px; } .sfQtext { font-size: 18px; } .sfQ .btn { min-height: 40px; padding: 0 10px; } .sfTimer { margin: 4px 0; height: 9px; }
+  .sfPlaying { display: grid; grid-template-columns: auto minmax(0, 1fr); grid-template-rows: auto auto auto 1fr; column-gap: 12px; align-items: start; }
+  .sfPlaying .sfWrap { grid-column: 1; grid-row: 1 / span 4; width: min(calc((100vh - 102px) * 1.7778), 60vw); width: min(calc((100svh - 102px) * 1.7778), 60vw); margin: 0; }
+  .sfPlaying .sfBar { grid-column: 2; grid-row: 1; } .sfPlaying .sfQ { grid-column: 2; grid-row: 2; } .sfPlaying .sfTimer { grid-column: 2; grid-row: 3; }
+  .sfPlaying .sfRotate { display: none; }
+  .sfCard { padding: 6px 10px 8px; } .sfCard p { font-size: 15px; } .sfCardTop { font-size: 18px; } .sfCardBtns .btn { min-height: 40px; padding: 0 12px; font-size: 16px; }
+}

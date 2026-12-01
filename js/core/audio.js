@@ -53,6 +53,18 @@ function buzzer() {
   });
 }
 
+/** A short burst of filtered noise (wind, snow, splats). */
+function noise(start, dur, { gain = 0.08, lp = 2500, hp = 0, slide = 0 } = {}) {
+  const c = ensure(); if (!c || !S.sound) return;
+  const n = Math.max(1, Math.floor(c.sampleRate * dur)), buf = c.createBuffer(1, n, c.sampleRate), d = buf.getChannelData(0);
+  for (let i = 0; i < n; i++) d[i] = (Math.random() * 2 - 1) * (1 - i / n);
+  const src = c.createBufferSource(); src.buffer = buf;
+  const f = c.createBiquadFilter(); f.type = 'lowpass'; f.frequency.setValueAtTime(lp, c.currentTime + start); if (slide) f.frequency.linearRampToValueAtTime(Math.max(120, lp + slide), c.currentTime + start + dur);
+  const g = c.createGain(); g.gain.setValueAtTime(gain, c.currentTime + start); g.gain.exponentialRampToValueAtTime(0.0001, c.currentTime + start + dur);
+  let node = f; if (hp) { const h = c.createBiquadFilter(); h.type = 'highpass'; h.frequency.value = hp; src.connect(h); h.connect(f); } else src.connect(f);
+  node.connect(g).connect(c.destination); src.start(c.currentTime + start); src.stop(c.currentTime + start + dur + 0.02);
+}
+
 export const sfx = {
   tap: () => tone(N.A4, 0, 0.06, { gain: 0.05 }),
   correct: () => { bell(N.C6, 0); bell(N.E6, 0.16); bell(N.G6, 0.32, { dur: 0.8 }); },       // three bright dings, rising
@@ -68,6 +80,14 @@ export const sfx = {
   /** Five or six bell dings climbing up the scale. */
   fanfare: () => { [N.C5, N.E5, N.G5, N.C6, N.E6, N.G6].forEach((n, i) => bell(n, i * 0.17, { dur: 0.7 })); },
   crack: () => { tone(160, 0, 0.05, { type: 'square', gain: 0.1 }); tone(900, 0.01, 0.06, { type: 'triangle', gain: 0.08 }); },
+  /** snow games: a throw, a soft splat, a thump on the ground, sleigh bells, a speed-up whoosh and a trick sparkle */
+  thwip: () => { noise(0, 0.16, { gain: 0.06, lp: 900, hp: 300, slide: 2400 }); tone(420, 0, 0.12, { type: 'sine', gain: 0.03, slide: 380 }); },
+  splat: () => { noise(0, 0.22, { gain: 0.11, lp: 1800, slide: -1200 }); tone(150, 0, 0.12, { type: 'sine', gain: 0.07, slide: -60 }); },
+  thump: () => { noise(0, 0.12, { gain: 0.07, lp: 600 }); tone(110, 0, 0.1, { type: 'sine', gain: 0.06, slide: -30 }); },
+  sleigh: () => { [0, 0.07, 0.14, 0.24, 0.31].forEach((d, i) => bell(N.E6 * (i % 2 ? 1.25 : 1), d, { gain: 0.05, dur: 0.28 })); },
+  boost: () => { noise(0, 0.5, { gain: 0.07, lp: 500, hp: 200, slide: 3200 }); tone(300, 0, 0.45, { type: 'sawtooth', gain: 0.025, slide: 600 }); },
+  trick: () => { [N.G5, N.C6, N.E6, N.G6].forEach((n, i) => bell(n, i * 0.06, { gain: 0.06, dur: 0.35 })); },
+  bonk: () => { tone(180, 0, 0.1, { type: 'square', gain: 0.07, slide: -70 }); noise(0, 0.08, { gain: 0.05, lp: 1400 }); },
   cheer: () => { [N.G5, N.C6, N.E6].forEach((n, i) => bell(n, i * 0.09, { dur: 0.5, gain: 0.08 })); tone(300, 0, 0.5, { type: 'sawtooth', gain: 0.02, slide: 200 }); },
 };
 

@@ -9,6 +9,7 @@ import { buildRound, prepare, pointsFor, penaltyOf, recordAnswer } from '../quiz
 import { allDoneCard } from '../games/common.js';
 import { REWARD } from '../core/economy.js';
 import { awardBadges } from '../core/badges.js';
+import { targetMark, snowThrow, throwReady, warmThrow } from '../xmas/throw.js';
 
 addStrings({
   en: {
@@ -122,6 +123,9 @@ async function runRound(el, { mission, topic }) {
     const qcard = h('div', { class: 'qcard' }, h('div', { class: 'row', style: { gap: '10px' } }, badges, h('span', { style: { flex: 1 } }), speakBtn),
       h('h2', { class: 'qtext' }, q.q), q.type === 'order' ? h('p', { class: 'muted small' }, t('tapOrder')) : null, q.slot === 'boss' ? h('p', { class: 'muted small' }, t('bossNote')) : null);
 
+    // Christmas season: a little target sits on the card, and a snowball flies to it when the answer is right (only on a smooth device; see js/xmas/throw.js)
+    let mark = null; if (throwReady()) { mark = targetMark(); if (speakBtn) mark.classList.add('left'); qcard.append(mark); warmThrow(); }
+
     let answerUI;
     if (q.type === 'choice') answerUI = buildChoice(); else if (q.type === 'order') answerUI = buildOrder(); else answerUI = buildNumber();
 
@@ -202,6 +206,7 @@ async function runRound(el, { mission, topic }) {
         answered++;
         roundPts += pts;
         const res = addPearls(pts); if (res.got) flyPoints(checkBtn, res.got);
+        if (mark) snowThrow(mark);
         document.getElementById('round-pts').textContent = roundPts;
         recordAnswer(q, success, { ms });
         const hard = q.slot === 'boss' || q.rel >= 0 && q.level >= 4;

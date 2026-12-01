@@ -21,6 +21,9 @@ export const REWARD = {
   // Christmas Facts (Nov 30 2026): each door pays once. door = for reading it (paid with the quiz), quiz = pays like any 3-choice question (half on a second try),
   // firstToday = first door each day, catDone = every door in one topic (4 topics), all = all 24 doors. A door takes about a minute => ~14 pearls a minute.
   xmas: { door: 8, quiz: 6, firstToday: 5, catDone: 15, all: 40 },
+  // Snowball Fight (Nov 30 2026): a game is 6 questions plus a 3-hit boss fight, about 4-5 minutes => ~13 pearls a minute. Quiz questions pay like the quiz
+  // (3 easy / 5 at level, half on a second try, nothing on a repeat); boss questions pay 5; the rest are bonuses. Wrong answers cost hearts, never pearls.
+  snow: { boss: 5, win: 6, finish: 3, perfect: 5, firstToday: 8, rankUp: 10 },
 };
 
 /** What a hint costs when Max chooses to take it (Rob, Nov 20: he was tapping Peek every time). Word Search: 3 pearls a peek, only in a puzzle that pays pearls. */

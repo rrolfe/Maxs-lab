@@ -46,6 +46,9 @@ export const icons = {
   boise: (s) => wrap(`<circle cx="35" cy="13" r="6" style="${I};${f('gold')}"/><path d="M3 36 17 15l9 13 6-8 13 16z" style="${I};${f('surface')}"/><path d="M17 15l4 6-4-2-4 2z" style="fill:#fff;stroke:var(--ink);stroke-width:1.6;stroke-linejoin:round"/><path d="M3 36h42v9H3z" style="${I};fill:#4DA6D9"/><path d="M9 41q3-3 6 0t6 0 6 0 6 0" style="stroke:#fff;stroke-width:2.2;stroke-linecap:round;fill:none"/><circle cx="39" cy="31" r="3.6" style="${I};fill:#5FA05A"/>`, s),
   mic: (s) => wrap(`<rect x="16" y="5" width="16" height="24" rx="8" style="${I};${f('gold')}"/><path d="M10 22a14 14 0 0 0 28 0M24 36v6M16 43h16" style="${I}"/><path d="M22 12h4M22 17h4" style="stroke:var(--ink);stroke-width:2.2;stroke-linecap:round"/>`, s),
   family: (s) => wrap(`<path d="m24 5 5 10.5 11.5 1.6-8.4 8 2.1 11.4L24 31l-10.2 5.5 2.1-11.4-8.4-8L19 15.5z" style="${I};${f('gold')}"/>`, s),
+  // Christmas games (Nov 30 2026)
+  snowball: (s) => wrap(`<path d="M3 21h8M2 28h9M5 35h6" style="${I};stroke-width:2.4"/><circle cx="27" cy="27" r="14" style="${I};fill:#fff"/><path d="M18 24a10 10 0 0 1 8-8" style="stroke:#9DB8D3;stroke-width:3;stroke-linecap:round"/><circle cx="31" cy="32" r="1.8" style="fill:#9DB8D3"/><path d="M39 5l2 5 5 2-5 2-2 5-2-5-5-2 5-2z" style="${I};${f('gold')}"/>`, s),
+  sled: (s) => wrap(`<path d="M5 37c0-4 3-5 8-5h27c4 0 6 2 6 6" style="${I};stroke-width:3.2"/><path d="M10 32l2-9h26l2 9z" style="${I};fill:#D8342C"/><path d="M15 23v9M24 23v9M33 23v9" style="${I};stroke-width:2"/><circle cx="24" cy="13" r="6.5" style="${I};fill:#F2C6A0"/><path d="M17.5 12a6.5 6.5 0 0 1 13 0z" style="${I};fill:#2E9B52"/><circle cx="24" cy="5.6" r="2.2" style="${I};fill:#fff"/><path d="M3 15h6M2 21h5" style="${I};stroke-width:2.2"/>`, s),
 };
 
 /** The "Fathom" fin-M logo (also exported as icons/fathom.svg). */

@@ -11,7 +11,10 @@ import { DOORS, CATS as XCATS } from '../../data/xmas.js';
 
 addStrings({
   en: {
-    gNew: 'New: Christmas Fact Calendar, Number Patterns and Read It Loud',
+    gNew: 'New: Snowball Fight, Christmas Fact Calendar, Number Patterns and Read It Loud',
+    gSnRanks: ['Snow Rookie', 'Snowball Slinger', 'Snowball Ace', 'Snow Captain', 'Snow Legend', 'Snow Master'],
+    gSnH: 'Snowball Fight', gSnStats: '{g} games · boss beaten {b} times · {r} right answers ({p}% on the first try) · rank: {k}', gSnNone: 'Not played yet.',
+    gSnWhy: 'An aim-and-throw quiz game: each sign holds an answer, using the quiz’s own questions (they adapt to his level and are never repeated) plus fresh math. A wrong sign costs a heart and never pearls; nothing is taken away.',
     gXmH: 'Christmas Fact Calendar', gXmStats: '{n} of {m} doors opened · {p}% answered right on the first try · {c} of {k} topics finished', gXmNone: 'No doors opened yet.',
     gXmWhy: 'Twenty-four short fact doors about Christmas, Hanukkah, Kwanzaa and winter around the world, each with three or four facts, a Read to me button and one question. Each door pays pearls once.',
     gPatH: 'Number Patterns', gPatStats: '{n} puzzles · {p}% right on the first try · {r} games played · {c} of {m} critter cards', gPatNone: 'Not played yet.',
@@ -27,7 +30,10 @@ addStrings({
     gReadCats: 'Facts read by topic',
   },
   es: {
-    gNew: 'Nuevo: Calendario de datos de Navidad, Patrones de números y Lee en voz alta',
+    gNew: 'Nuevo: Guerra de bolas de nieve, Calendario de datos de Navidad, Patrones de números y Lee en voz alta',
+    gSnRanks: ['Novato de la nieve', 'Lanzabolas', 'As de la nieve', 'Capitán de la nieve', 'Leyenda de la nieve', 'Maestro de la nieve'],
+    gSnH: 'Guerra de bolas de nieve', gSnStats: '{g} juegos · jefe vencido {b} veces · {r} respuestas correctas ({p}% al primer intento) · rango: {k}', gSnNone: 'Todavía no ha jugado.',
+    gSnWhy: 'Un juego de puntería y preguntas: cada letrero tiene una respuesta, con las preguntas de las misiones (se adaptan a su nivel y no se repiten) y matemáticas nuevas. Un letrero equivocado cuesta un corazón y nunca perlas; no se quita nada.',
     gXmH: 'Calendario de datos de Navidad', gXmStats: '{n} de {m} puertas abiertas · {p}% respondidas bien al primer intento · {c} de {k} temas terminados', gXmNone: 'Todavía no ha abierto puertas.',
     gXmWhy: 'Veinticuatro puertas con datos cortos sobre la Navidad, Janucá, Kwanzaa y el invierno por el mundo, cada una con tres o cuatro datos, un botón Léemelo y una pregunta. Cada puerta da perlas una sola vez.',
     gPatH: 'Patrones de números', gPatStats: '{n} rompecabezas · {p}% bien al primer intento · {r} juegos · {c} de {m} cartas de criaturas', gPatNone: 'Todavía no ha jugado.',
@@ -95,5 +101,10 @@ export function newGameNodes() {
     xdone.length ? h('p', {}, t('gXmStats', { n: xdone.length, m: DOORS.length, p: Math.round((100 * xfirst) / xdone.length), c: XCATS.filter((c) => X.cats[c.id]).length, k: XCATS.length })) : h('p', { class: 'muted' }, t('gXmNone')),
     h('div', { class: 'row', style: { gap: '8px' } }, XCATS.map((c) => h('span', { class: 'chip' }, c.e + ' ' + L(c.n) + ' ' + DOORS.filter((d) => d.cat === c.id && X.done[d.id]).length + '/' + DOORS.filter((d) => d.cat === c.id).length))),
     h('p', { class: 'muted small' }, t('gXmWhy'))];
-  return [...xm, ...pat, ...rd];
+  // ----- Snowball Fight
+  const SN = S.snow || {}, ranks = t('gSnRanks');
+  const sn = [h('h3', {}, t('gSnH')),
+    SN.games ? h('p', {}, t('gSnStats', { g: SN.games, b: SN.bosses || 0, r: SN.right || 0, p: SN.rounds ? Math.round((100 * (SN.first || 0)) / SN.rounds) : 0, k: Array.isArray(ranks) ? ranks[Math.min(ranks.length - 1, SN.rank || 0)] : '' })) : h('p', { class: 'muted' }, t('gSnNone')),
+    h('p', { class: 'muted small' }, t('gSnWhy'))];
+  return [...sn, ...xm, ...pat, ...rd];
 }
