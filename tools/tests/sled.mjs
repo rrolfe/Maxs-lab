@@ -206,6 +206,8 @@ const fitsPhone = (page) => ev(page, () => ({ w: innerWidth, sw: document.docume
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await toSled(page); await startRace(page);
   await ev(page, () => { window.__sled.st.auto = 0.8; window.__sled.sim(60); });
+  // a splat by Max would puff snow: force one so the check does not depend on luck
+  await ev(page, () => { const L = window.__sled; L.R.events.push({ type: 'hit', r: L.R.racers.find((x) => !x.me), by: L.R.me }); L.stepOnce(); });
   const rm = await ev(page, () => ({ parts: window.__sled.st.parts.length, shake: window.__sled.st.shake, zoom: window.__sled.st.zoom, t: window.__sled.R.tRace }));
   ok(rm.parts === 0 && rm.zoom === 0.8 && rm.t > 40, `reduced motion: no snow spray, no zoom (${rm.parts} particles, zoom ${rm.zoom})`);
   ok(errors.length === 0, 'console clean ' + errors.join(' | '));

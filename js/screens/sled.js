@@ -259,7 +259,7 @@ export function mount(el) {
 
     // ----- popups and spray
     const pop = (text, col, big) => { st.pops.push({ text, col: col || '#fff', big: !!big, life: 1.5, max: 1.5, x: W / 2 - 24, y: Math.max(240 + st.pops.length * 44, st.pops.length ? st.pops[st.pops.length - 1].y + 40 : 0) }); if (st.pops.length > 2) st.pops.shift(); };
-    const burst = (r, col, n, kind) => { const X = r.x; for (let i = 0; i < n && st.parts.length < 160; i++) st.parts.push({ s: r.s + (Math.random() - 0.5) * 40, x: X + (Math.random() - 0.5) * 40, z: 20 + Math.random() * 20, life: 0.6, max: 0.6, r: 4 + Math.random() * 4, col, kind: kind || 'spark' }); };
+    const burst = (r, col, n, kind) => { if (calm) return; const X = r.x; for (let i = 0; i < n && st.parts.length < 160; i++) st.parts.push({ s: r.s + (Math.random() - 0.5) * 40, x: X + (Math.random() - 0.5) * 40, z: 20 + Math.random() * 20, life: 0.6, max: 0.6, r: 4 + Math.random() * 4, col, kind: kind || 'spark' }); };
 
     function handleEvents() {
       for (const e of R.events) {
