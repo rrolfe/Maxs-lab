@@ -37,6 +37,10 @@ export const BADGES = [
   { id: 'bz1', icon: 'boise', name: { en: 'Boise Visitor', es: 'Visitante de Boise' }, desc: { en: 'Explore your first place in Learning about Boise.', es: 'Explora tu primer lugar en Aprendiendo sobre Boise.' }, retired: true, test: () => false },
   { id: 'bz10', icon: 'boise', name: { en: 'Boise Explorer', es: 'Explorador de Boise' }, desc: { en: 'Explore 10 places in Learning about Boise.', es: 'Explora 10 lugares en Aprendiendo sobre Boise.' }, retired: true, test: () => false },
   { id: 'bzall', icon: 'trophy', name: { en: 'Boise Local Expert', es: 'Experto local de Boise' }, desc: { en: 'Explore every place in Learning about Boise.', es: 'Explora todos los lugares de Aprendiendo sobre Boise.' }, retired: true, test: () => false },
+  // added Nov 30 2026 with Christmas Facts
+  { id: 'xm1', icon: 'tree', name: { en: 'Door Opener', es: 'Abridor de puertas' }, desc: { en: 'Open your first Christmas Facts door.', es: 'Abre tu primera puerta de Datos de Navidad.' }, test: () => Object.keys(S.xmas?.done || {}).length >= 1 },
+  { id: 'xm12', icon: 'star', name: { en: 'Christmas Explorer', es: 'Explorador de la Navidad' }, desc: { en: 'Open 12 Christmas Facts doors.', es: 'Abre 12 puertas de Datos de Navidad.' }, test: () => Object.keys(S.xmas?.done || {}).length >= 12 },
+  { id: 'xmall', icon: 'trophy', name: { en: 'Christmas Expert', es: 'Experto en Navidad' }, desc: { en: 'Open all 24 Christmas Facts doors.', es: 'Abre las 24 puertas de Datos de Navidad.' }, test: () => Object.keys(S.xmas?.done || {}).length >= 24 },
   { id: 'rdcat', icon: 'star', name: { en: 'Topic Master', es: 'Maestro de un tema' }, desc: { en: 'Read all 20 facts in one topic.', es: 'Lee los 20 datos de un tema.' }, test: () => { const n = {}; for (const k of Object.keys(S.read?.done || {})) n[k.slice(0, 2)] = (n[k.slice(0, 2)] || 0) + 1; return Object.values(n).some((v) => v >= 20); } },
 ];
 

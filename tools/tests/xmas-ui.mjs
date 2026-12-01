@@ -62,7 +62,7 @@ async function at(page, d) { await page.clock.install({ time: d }); await page.r
   const shelf = await page.evaluate(() => document.body.innerText);
   ok(/Boise Visitor/.test(shelf) && !/Boise Explorer/.test(shelf), 'the earned Boise badge stays on the shelf and the unearned ones are gone');
   await page.goto(BASE + '#/home'); await page.waitForTimeout(300);
-  ok((await page.locator('.tile').count()) === 10 && (await page.locator('.newshelf .newcard').count()) === 2, 'Home has 10 tiles and 2 NEW cards, no Boise card');
+  ok((await page.locator('.tile:not(.wide)').count()) === 10 && (await page.locator('.tile.wide').count()) === 1 && (await page.locator('.newshelf .newcard').count()) === 3 && (await page.locator('[data-k="boise"]').count()) === 0, 'Home has 10 tiles, the wide Christmas Fact Calendar card and 3 NEW cards, no Boise card');
   ok(!/Boise/.test(await page.evaluate(() => document.body.innerText)), 'the word Boise is gone from Home');
   // the Grown-up switch
   await page.goto(BASE + '#/grownup'); await page.waitForTimeout(600);

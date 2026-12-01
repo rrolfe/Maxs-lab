@@ -2,10 +2,10 @@
 // Code and data are fetched fresh when online (so updates show on the next open) and fall back to the saved copy offline;
 // pictures and sounds come from the saved copy and refresh in the background. Map tiles and other sites are never cached here.
 // The Grown-up corner asks this worker how much is saved ({type:'status'}) and can ask it to save the rest ({type:'fill'}).
-const CACHE = 'mll2-v33';
+const CACHE = 'mll2-v34';
 const CORE = ['./', 'index.html', 'manifest.webmanifest', 'css/lab.css', 'css/base.css', 'css/quiz.css', 'css/games.css', 'css/stands.css', 'css/world.css', 'css/misc.css', 'css/baseball.css', 'css/chores.css', 'css/play.css', 'css/xmas.css',
   'js/boot.js', 'js/core/dom.js', 'js/core/store.js', 'js/core/i18n.js', 'js/core/device.js', 'js/core/icons.js', 'js/core/audio.js', 'js/core/offline.js', 'js/core/economy.js', 'js/core/router.js', 'js/core/badges.js', 'js/screens/home.js', 'icons/fathom.svg', 'icons/apple-touch-icon.png'];
-/* ALL-FILES:start (written by tools/make-precache.mjs: 229 files, 11.2 MB) */
+/* ALL-FILES:start (written by tools/make-precache.mjs: 232 files, 11.3 MB) */
 const ALL = [
   "css/base.css",
   "css/baseball.css",
@@ -26,6 +26,7 @@ const ALL = [
   "data/places.js",
   "data/questions.en.js",
   "data/questions.es.js",
+  "data/xmas.js",
   "icons/apple-touch-icon.png",
   "icons/fathom.svg",
   "icons/icon-192.png",
@@ -222,6 +223,7 @@ const ALL = [
   "js/screens/stands.js",
   "js/screens/wordsearch.js",
   "js/screens/world.js",
+  "js/screens/xmas.js",
   "js/stands/cream-data.js",
   "js/stands/cream-shop.js",
   "js/stands/cream-text.js",
@@ -233,6 +235,7 @@ const ALL = [
   "js/stands/sims.js",
   "js/stands/upgrade-text.js",
   "js/world/tilemap.js",
+  "js/xmas/art.js",
   "js/xmas/theme.js",
   "js/xmas/time.js",
   "manifest.webmanifest"

@@ -40,7 +40,9 @@ const fresh = () => ({
   read: { done: {}, tries: 0, passes: 0, lastDay: '', cat: '', cfg: { strict: 1, listen: 'auto', shift: 0 }, log: [] },
   newSeen: {},          // how many times Max has finished each NEW game (the Home "NEW" shelf goes away after 3; Boise after 6 places)
   // Nov 18 2026: Learning about Boise. done[placeId] = { t, w } (when it was explored, wrong tries); cats[cat] = true once every place in that topic is done; lastDay = day of the last paid place
-  boise: { done: {}, cats: {}, lastDay: '' },
+  boise: { done: {}, cats: {}, lastDay: '' },     // kept (unused since Nov 30 2026) so nothing Max earned there is lost
+  // Nov 30 2026: Christmas Facts. done[doorId] = { t, w } (when it was opened, wrong tries); cats[cat] = true once every door in that topic is open; all = the 24-door bonus was paid; lastDay = day of the last paid door
+  xmas: { done: {}, cats: {}, all: false, lastDay: '', gifts: {} },
 });
 
 // One-time gifts from a grown-up, delivered with an update. Each id is given once per device, to a save that already
@@ -378,6 +380,10 @@ export function importData(text, mode = 'replace') {
     for (const k of Object.keys(o.newSeen || {})) S.newSeen[k] = Math.max(S.newSeen[k] || 0, o.newSeen[k] || 0);
     for (const [k, v] of Object.entries(o.boise?.done || {})) if (!S.boise.done[k]) S.boise.done[k] = v;
     for (const [k, v] of Object.entries(o.boise?.cats || {})) if (v) S.boise.cats[k] = true;
+    for (const [k, v] of Object.entries(o.xmas?.done || {})) if (!S.xmas.done[k]) S.xmas.done[k] = v;
+    for (const [k, v] of Object.entries(o.xmas?.cats || {})) if (v) S.xmas.cats[k] = true;
+    for (const [k, v] of Object.entries(o.xmas?.gifts || {})) if (!S.xmas.gifts[k]) S.xmas.gifts[k] = v;
+    if (o.xmas?.all) S.xmas.all = true;
   }
   document.documentElement.lang = S.lang;
   save(); flush();

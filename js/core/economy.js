@@ -18,6 +18,9 @@ export const REWARD = {
   pat: { core: 3, twist: 5, runDone: 5, perfect: 5, firstToday: 10 },
   // Read It Loud: a fact read aloud is worth more the longer it is (easy ~15 s, medium ~25 s, hard ~40 s). Each fact pays once.
   read: { tier: { 1: 4, 2: 5, 3: 7 }, firstToday: 10, catDone: 15 },
+  // Christmas Facts (Nov 30 2026): each door pays once. door = for reading it (paid with the quiz), quiz = pays like any 3-choice question (half on a second try),
+  // firstToday = first door each day, catDone = every door in one topic (4 topics), all = all 24 doors. A door takes about a minute => ~14 pearls a minute.
+  xmas: { door: 8, quiz: 6, firstToday: 5, catDone: 15, all: 40 },
 };
 
 /** What a hint costs when Max chooses to take it (Rob, Nov 20: he was tapping Peek every time). Word Search: 3 pearls a peek, only in a puzzle that pays pearls. */

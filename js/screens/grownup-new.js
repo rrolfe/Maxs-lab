@@ -7,10 +7,13 @@ import { listenSupport } from '../read/listen.js';
 import { openMicTest, listenNote, copyLinkButton, helpBlock, lastMicError } from '../read/mictest.js';
 import { CATS, FACTS, FACT_BY_ID } from '../../data/facts.js';
 import { patLevel, cardsOwned, CARD_TOTAL } from '../progress/newgames.js';
+import { DOORS, CATS as XCATS } from '../../data/xmas.js';
 
 addStrings({
   en: {
-    gNew: 'New: Number Patterns and Read It Loud',
+    gNew: 'New: Christmas Fact Calendar, Number Patterns and Read It Loud',
+    gXmH: 'Christmas Fact Calendar', gXmStats: '{n} of {m} doors opened · {p}% answered right on the first try · {c} of {k} topics finished', gXmNone: 'No doors opened yet.',
+    gXmWhy: 'Twenty-four short fact doors about Christmas, Hanukkah, Kwanzaa and winter around the world, each with three or four facts, a Read to me button and one question. Each door pays pearls once.',
     gPatH: 'Number Patterns', gPatStats: '{n} puzzles · {p}% right on the first try · {r} games played · {c} of {m} critter cards', gPatNone: 'Not played yet.',
     gPatLevel: 'Puzzle level now: {l} of 8. It adjusts by itself as he plays. The Easier / Harder setting under Overview moves it by one.',
     gPatWhy: 'Built for the “number patterns without counting on fingers” goal: quick ten-frame flashes, number lines, hops, skip counting, balance scales and number machines. Every third or fourth puzzle is a fun twist.',
@@ -24,7 +27,9 @@ addStrings({
     gReadCats: 'Facts read by topic',
   },
   es: {
-    gNew: 'Nuevo: Patrones de números y Lee en voz alta',
+    gNew: 'Nuevo: Calendario de datos de Navidad, Patrones de números y Lee en voz alta',
+    gXmH: 'Calendario de datos de Navidad', gXmStats: '{n} de {m} puertas abiertas · {p}% respondidas bien al primer intento · {c} de {k} temas terminados', gXmNone: 'Todavía no ha abierto puertas.',
+    gXmWhy: 'Veinticuatro puertas con datos cortos sobre la Navidad, Janucá, Kwanzaa y el invierno por el mundo, cada una con tres o cuatro datos, un botón Léemelo y una pregunta. Cada puerta da perlas una sola vez.',
     gPatH: 'Patrones de números', gPatStats: '{n} rompecabezas · {p}% bien al primer intento · {r} juegos · {c} de {m} cartas de criaturas', gPatNone: 'Todavía no ha jugado.',
     gPatLevel: 'Nivel actual: {l} de 8. Se ajusta solo mientras juega. La opción Más fácil / Más difícil en Resumen lo mueve un nivel.',
     gPatWhy: 'Hecho para la meta de “patrones de números sin contar con los dedos”: destellos de cuadros de diez, rectas numéricas, saltos, conteo de 2 en 2, balanzas y máquinas de números. Cada tres o cuatro rompecabezas hay un giro divertido.',
@@ -82,5 +87,13 @@ export function newGameNodes() {
     h('p', { class: 'muted small' }, t('gMicNote')),
     h('h3', {}, t('gHeardH')), logBox, h('p', { class: 'muted small' }, t('gHeardNote')),
     h('div', { class: 'row' }, h('button', { class: 'btn ghost small', onclick: () => { R.log.length = 0; save(); drawLog(); toast('✓'); } }, t('gHeardClear')))];
-  return [...pat, ...rd];
+  // ----- Christmas Fact Calendar
+  const X = S.xmas || { done: {}, cats: {} };
+  const xdone = DOORS.filter((d) => X.done[d.id]);
+  const xfirst = xdone.filter((d) => !X.done[d.id].w).length;
+  const xm = [h('h3', {}, t('gXmH')),
+    xdone.length ? h('p', {}, t('gXmStats', { n: xdone.length, m: DOORS.length, p: Math.round((100 * xfirst) / xdone.length), c: XCATS.filter((c) => X.cats[c.id]).length, k: XCATS.length })) : h('p', { class: 'muted' }, t('gXmNone')),
+    h('div', { class: 'row', style: { gap: '8px' } }, XCATS.map((c) => h('span', { class: 'chip' }, c.e + ' ' + L(c.n) + ' ' + DOORS.filter((d) => d.cat === c.id && X.done[d.id]).length + '/' + DOORS.filter((d) => d.cat === c.id).length))),
+    h('p', { class: 'muted small' }, t('gXmWhy'))];
+  return [...xm, ...pat, ...rd];
 }
