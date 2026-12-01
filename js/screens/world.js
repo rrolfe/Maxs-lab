@@ -8,6 +8,8 @@ import { go } from '../core/router.js';
 import { sfx, speak, canSpeak } from '../core/audio.js';
 import { awardBadges } from '../core/badges.js';
 import { TileMap, distKm } from '../world/tilemap.js';
+import { xmasActive } from '../xmas/theme.js';
+import { NP_ID, NP_AT, npMark, northSheet, workshop } from '../xmas/northpole.js';
 
 addStrings({
   en: {
@@ -64,14 +66,16 @@ export async function mount(el, { parts }) {
   // ----- map
   const home = S.settings.home;
   const mk = (p) => ({ id: p.id, lat: p.lat, lon: p.lon, label: L(p.name), fam: p.fam, done: !!S.passport.stamps[p.id], kind: p.k });
+  const xmasPin = xmasActive();                                   // Santa's Workshop pin: only in the Christmas season
+  const allMarks = () => data.map(mk).concat(xmasPin ? [npMark()] : []);
   let finding = false;
   const sheetTimers = [];
   const note = h('div', { class: 'tm-note tm-ui' });
   const map = new TileMap(mapbox, {
     getKey: () => S.settings.mapKey || '',
-    filter: (m) => !finding && (st.group === 'all' || byId.get(m.id).g === st.group || m.id === st.sel),
+    filter: (m) => !finding && (m.id === NP_ID || st.group === 'all' || byId.get(m.id).g === st.group || m.id === st.sel),
     onProvider: (p) => setNote(p),
-    onTap: (e) => { if (finding) return findTap(e); if (e.hit) openPlace(e.hit.id); else closePlace(); },
+    onTap: (e) => { if (finding) return findTap(e); if (e.hit) { if (e.hit.id === NP_ID) openNorth(); else openPlace(e.hit.id); } else closePlace(); },
   });
   map.root.setAttribute('aria-label', t('wTitle'));
   function setNote(p) { note.textContent = p ? t('wSat') + ' · ' + p.name : t('wSimple'); note.classList.toggle('off', !p); }
@@ -81,8 +85,10 @@ export async function mount(el, { parts }) {
     h('button', { class: 'btn ghost icon', 'aria-label': t('wZoomOut'), onclick: () => { sfx.tap(); map.zoomBy(-1); }, html: icons.minus(34) }),
     h('button', { class: 'btn ghost small', onclick: () => { sfx.tap(); wholeWorld(); } }, t('wWhole')));
   map.root.append(ctl, note);
+  // The pole is off the top of the whole-world view (a flat map stretches the Arctic), so a button up in the corner flies there.
+  if (xmasPin) map.root.append(h('button', { class: 'btn small xnp-chip tm-ui', 'data-act': 'northpole', onclick: () => openNorth() }, h('span', { 'aria-hidden': 'true' }, '🎅'), t('npChip'), h('span', { 'aria-hidden': 'true' }, '▲')));
   function wholeWorld() { map.flyTo(18, 8, map.minZ() + 0.15, 700); }
-  map.setMarkers(data.map(mk));
+  map.setMarkers(allMarks());
   if (home && typeof home.lat === 'number') { /* home pin is drawn through the pin layer only inside the sheet distance text */ }
   requestAnimationFrame(() => { sizeMap(); map.resize(); wholeWorld(); });
   const onResize = () => { sizeMap(); };
@@ -97,7 +103,8 @@ export async function mount(el, { parts }) {
   function drawList() {
     if (st.view !== 'list') return;
     const items = data.filter(matches).sort((a, b) => b.fam - a.fam || L(a.name).localeCompare(L(b.name)));
-    listbox.replaceChildren(...(items.length ? items.map((p) => h('button', { class: 'pcard' + (S.passport.stamps[p.id] ? ' done' : ''), onclick: () => openPlace(p.id) },
+    const npCard = xmasPin ? h('button', { class: 'pcard xnp-card', 'data-id': NP_ID, onclick: () => openNorth() }, h('div', { class: 'xnp-thumb', html: workshop() }), h('strong', {}, '🎅 ' + t('npName')), h('small', {}, t('npPlace'))) : null;
+    listbox.replaceChildren(...(npCard ? [npCard] : []), ...(items.length ? items.map((p) => h('button', { class: 'pcard' + (S.passport.stamps[p.id] ? ' done' : ''), onclick: () => openPlace(p.id) },
       h('img', { src: 'img/places/' + p.id + '.jpg', alt: '', loading: 'lazy' }), h('strong', {}, (p.fam ? '⭐ ' : '') + L(p.name)), h('small', {}, L(p.country)), S.passport.stamps[p.id] ? h('span', { class: 'tag' }, '✓') : null)) : [h('p', { class: 'muted' }, t('wNoPlaces'))]));
   }
 
@@ -175,9 +182,22 @@ export async function mount(el, { parts }) {
     }
   }
 
+  // ----- Santa's Workshop (Christmas season): its own sheet, not a place with a stamp
+  function openNorth() {
+    sheetTimers.splice(0).forEach(clearTimeout);
+    sfx.pop(); st.sel = NP_ID; map.setSelected(NP_ID);
+    const sheet = northSheet({ close: closePlace });
+    sheetHost.replaceChildren(sheet); sheet.scrollTop = 0;
+    if (st.view === 'map') {
+      const sr = sheet.getBoundingClientRect(), mr = mapbox.getBoundingClientRect();
+      map.pad = sr.left > mr.left + 120 ? { l: 0, r: Math.max(0, mr.right - sr.left), t: 0, b: 0 } : { l: 0, r: 0, t: 0, b: Math.max(0, mr.bottom - sr.top) };
+      map.flyTo(NP_AT.lat, NP_AT.lon, Math.max(map.z, 3.4), 700);
+    }
+  }
+
   // ----- Find it! game
   function startFind() {
-    sfx.pop(); closePlace(); finding = true; map.root.classList.add('find'); map.setMarkers(data.map(mk)); wholeWorld();
+    sfx.pop(); closePlace(); finding = true; map.root.classList.add('find'); map.setMarkers(allMarks()); wholeWorld();
     const pool = (levelOf('world') >= 4 ? data : data.filter((p) => p.fam || p.k === 'city')).filter(matches);
     const set = shuffle(pool.length >= 5 ? pool : data).slice(0, 5);
     let n = 0, right = 0, awaiting = true, target = null;
@@ -187,7 +207,7 @@ export async function mount(el, { parts }) {
       target = set[n]; awaiting = true; map.setPin(null); wholeWorld();
       bar.replaceChildren(h('small', {}, t('fRound', { n: n + 1 })), h('strong', {}, t('fWhere', { name: L(target.name) })), h('span', {}, t('fTap')), h('button', { class: 'btn ghost small', onclick: leave }, t('fExit')));
     };
-    function leave() { finding = false; map.root.classList.remove('find'); bar.remove(); map.setPin(null); map.setMarkers(data.map(mk)); findTap = () => {}; }
+    function leave() { finding = false; map.root.classList.remove('find'); bar.remove(); map.setPin(null); map.setMarkers(allMarks()); findTap = () => {}; }
     findTap = (e) => {
       if (!awaiting) return; awaiting = false;
       const km = distKm(e, target), mi = km2mi(km), lvl = levelOf('world'), lim = lvl >= 4 ? 700 : 1500, near = lim * 2.2;
@@ -211,5 +231,6 @@ export async function mount(el, { parts }) {
 
   drawChips(); drawList();
   if (parts[0] === 'place' && parts[1] && byId.has(parts[1])) setTimeout(() => openPlace(parts[1]), 300);
+  else if (xmasPin && (parts[0] === NP_ID || (parts[0] === 'place' && parts[1] === NP_ID))) setTimeout(() => openNorth(), 300);
   return () => { removeEventListener('resize', onResize); map.destroy(); };
 }

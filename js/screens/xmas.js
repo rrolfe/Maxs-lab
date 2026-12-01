@@ -11,6 +11,8 @@ import { awardBadges } from '../core/badges.js';
 import { markPlayed } from '../progress/newgames.js';
 import { banner } from '../xmas/art.js';
 import { doorDay } from '../xmas/time.js';
+import { xmasActive } from '../xmas/theme.js';
+import { go } from '../core/router.js';
 import { DOORS, CATS, SCHEDULE, DOOR_BY_ID } from '../../data/xmas.js';
 
 addStrings({
@@ -18,7 +20,7 @@ addStrings({
     xfTitle: 'Christmas Fact Calendar', xfSub: 'Open a door. Read the facts. Answer one question and win pearls!', xfAll: 'All doors', xfOf: '{n} of {m} doors opened',
     xfRank0: 'Ready to open doors', xfRank1: 'Christmas Detective', xfRank2: 'Christmas Explorer', xfRank3: 'Christmas Expert',
     xfOpenToday: 'Open today’s door', xfPick: 'Today’s door', xfDoor: 'Door {n}', xfQuiz: 'Quick question', xfWin: 'Answer right to open this door (+{n} pearls).',
-    xfDone: 'You opened this door!', xfGot: '+{n} pearls.', xfAgain: 'You already opened this door. Answer again for fun.', xfWrong: 'Not quite. Look at the facts above and try another answer.', xfRight: 'Yes!',
+    xfFly: 'See Santa’s Workshop on the World Map', xfDone: 'You opened this door!', xfGot: '+{n} pearls.', xfAgain: 'You already opened this door. Answer again for fun.', xfWrong: 'Not quite. Look at the facts above and try another answer.', xfRight: 'Yes!',
     xfNext: 'Next door', xfBack: 'All doors', xfClose: 'Close', xfHear: 'Read to me', xfFirstToday: 'That includes +{n} for your first door today!',
     xfCatDone: 'Topic complete: {c}! You opened every door. +{n} pearls', xfAllDone: 'You opened all 24 doors! You are a Christmas Expert! +{n} pearls',
   },
@@ -26,7 +28,7 @@ addStrings({
     xfTitle: 'Calendario de datos de Navidad', xfSub: '¡Abre una puerta. Lee los datos. Responde una pregunta y gana perlas!', xfAll: 'Todas las puertas', xfOf: '{n} de {m} puertas abiertas',
     xfRank0: 'Listo para abrir puertas', xfRank1: 'Detective de la Navidad', xfRank2: 'Explorador de la Navidad', xfRank3: 'Experto en Navidad',
     xfOpenToday: 'Abrir la puerta de hoy', xfPick: 'Puerta de hoy', xfDoor: 'Puerta {n}', xfQuiz: 'Pregunta rápida', xfWin: 'Responde bien para abrir esta puerta (+{n} perlas).',
-    xfDone: '¡Abriste esta puerta!', xfGot: '+{n} perlas.', xfAgain: 'Ya abriste esta puerta. Responde otra vez por diversión.', xfWrong: 'Casi. Mira los datos de arriba y prueba otra respuesta.', xfRight: '¡Sí!',
+    xfFly: 'Ver el taller de Santa en el Mapa del mundo', xfDone: '¡Abriste esta puerta!', xfGot: '+{n} perlas.', xfAgain: 'Ya abriste esta puerta. Responde otra vez por diversión.', xfWrong: 'Casi. Mira los datos de arriba y prueba otra respuesta.', xfRight: '¡Sí!',
     xfNext: 'Siguiente puerta', xfBack: 'Todas las puertas', xfClose: 'Cerrar', xfHear: 'Léemelo', xfFirstToday: 'Eso incluye +{n} por tu primera puerta de hoy.',
     xfCatDone: '¡Tema completo: {c}! Abriste todas las puertas. +{n} perlas', xfAllDone: '¡Abriste las 24 puertas! ¡Eres Experto en Navidad! +{n} perlas',
   },
@@ -118,6 +120,7 @@ export function mount(el, { parts }) {
       h('div', { class: 'xf-art', 'data-cat': d.cat, 'aria-hidden': 'true' }, h('span', { class: 'xf-big' }, d.e)),
       h('ol', { class: 'xf-facts' }, facts.map((f) => h('li', {}, f))),
       canSpeak() ? h('button', { class: 'btn ghost small', 'data-act': 'hear', onclick: () => speak([title, ...facts].join('. ')) }, h('span', { html: icons.speaker(30) }), t('xfHear')) : null,
+      d.id === 'northpole' && xmasActive() ? h('button', { class: 'btn ghost small', 'data-act': 'fly', style: { marginLeft: '8px' }, onclick: () => { stopSpeaking(true); ov.remove(); go('/world/northpole'); } }, h('span', { 'aria-hidden': 'true' }, '🎅'), t('xfFly')) : null,
       h('h3', {}, t('xfQuiz')), h('p', { class: 'muted xf-reward' }, was ? t('xfAgain') : t('xfWin', { n: REWARD.xmas.door + REWARD.xmas.quiz })),
       h('p', { class: 'qq' }, q.q), opts, msg, after));
     document.body.append(ov);
