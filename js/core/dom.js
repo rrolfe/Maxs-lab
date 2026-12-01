@@ -67,8 +67,9 @@ export function money(n, lang = 'en') {
 }
 
 /** Confetti: canvas, under one second, ~40 particles, skipped for reduced motion. */
-export function confetti(x, y, colors = ['#FF8A5B', '#FFD166', '#0B6B78', '#6D4AC9', '#0F7B5F']) {
+export function confetti(x, y, colors) {
   if (reduceMotion()) return;
+  if (!colors) colors = document.documentElement.dataset.xmas === '1' ? ['#E5322D', '#25A244', '#FFD166', '#FFFFFF', '#FF8F86'] : ['#FF8A5B', '#FFD166', '#0B6B78', '#6D4AC9', '#0F7B5F'];   // red, green and gold while the Christmas look is on
   const c = h('canvas', { class: 'confetti', 'aria-hidden': 'true' });
   c.width = innerWidth; c.height = innerHeight;
   document.body.append(c);

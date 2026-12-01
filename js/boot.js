@@ -5,19 +5,20 @@ import { t, addStrings } from './core/i18n.js';
 import { sfx, stopSpeaking, announceMilestone } from './core/audio.js';
 import { route, startRouter, go, currentPath, setBeforeEach } from './core/router.js';
 import { startOffline } from './core/offline.js';
+import { initXmas, refreshXmas } from './xmas/theme.js';
 
 function applyTheme() {
   const r = document.documentElement;
   r.dataset.theme = S.theme === 'night' ? 'night' : 'day';
   r.dataset.big = S.bigText ? '1' : '0';
   document.querySelector('meta[name="theme-color"]')?.setAttribute('content', S.theme === 'night' ? '#0F0A20' : '#10303B');
+  refreshXmas();   // the Christmas look follows the date and the Grown-up setting (does nothing until the top bar exists)
 }
 
 route('/home', () => import('./screens/home.js'));
 route('/quiz', () => import('./screens/quiz.js'));
 route('/patterns', () => import('./screens/patterns.js'));
 route('/read', () => import('./screens/read.js'));
-route('/boise', () => import('./screens/boise.js'));
 route('/words', () => import('./screens/wordsearch.js'));
 route('/hangman', () => import('./screens/hangman.js'));
 route('/baseball', () => import('./screens/baseball.js'));
@@ -50,7 +51,7 @@ function switchLang(l) {
   if (S.lang === l) return;
   setLang(l);
   if (l === 'es' && !S.speak) S.speak = true;   // read-aloud is prominent in Spanish mode
-  save(); refreshHud();
+  save(); refreshHud(); refreshXmas();
   import('./core/router.js').then((m) => m.render());
 }
 export function refreshHud() {
@@ -194,7 +195,9 @@ async function main() {
   app.append(h('p', { class: 'center muted', style: { padding: '40vh 0' } }, 'Loading…'));
   await initStore();
   applyTheme();
-  app.replaceChildren(buildHud(), h('main', { id: 'screen', tabindex: '-1' }));
+  const hud = buildHud();
+  app.replaceChildren(hud, h('main', { id: 'screen', tabindex: '-1' }));
+  initXmas(hud);
   subscribe(() => refreshHud());
   refreshHud();
   if (!storageHealthy()) toast(t('storageWarn'), 7000);

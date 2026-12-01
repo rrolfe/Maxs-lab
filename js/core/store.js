@@ -26,7 +26,7 @@ const fresh = () => ({
   stands: {},            // per-stand saves
   words: { solved: {}, served: {}, wins: { hm: 0, ws: 0 }, tier: { hm: 1, ws: 1 }, streak: { hm: 0, ws: 0 } },
   passport: { stamps: {}, people: {}, badges: {} },
-  settings: { pinHash: null, pinSalt: null, voice: { en: '', es: '' }, extraMin: { day: '', min: 0 }, dailyLimit: 30, bedtime: '19:30', offset: 0, home: null, mapKey: '', familyNotes: {}, customQs: [], lastBackup: 0 },
+  settings: { pinHash: null, pinSalt: null, voice: { en: '', es: '' }, extraMin: { day: '', min: 0 }, dailyLimit: 30, bedtime: '19:30', offset: 0, home: null, mapKey: '', familyNotes: {}, customQs: [], lastBackup: 0, xmas: 'auto' },
   mission: { lastDay: '', done: 0 },
   baseball: { games: 0, wins: 0, bestRuns: 0, hr: 0, hits: 0, k: 0, last: null },
   checkins: { list: [], seen: [], school: [] },   // weekly check-in results; seen = question ids used; school = percentile scores a grown-up enters

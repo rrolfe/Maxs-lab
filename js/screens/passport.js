@@ -65,7 +65,7 @@ export async function mount(el, { parts }) {
     })));
   }
   function badges() {
-    body.append(h('div', { class: 'badgegrid' }, BADGES.map((b) => {
+    body.append(h('div', { class: 'badgegrid' }, BADGES.filter((b) => !b.retired || S.passport.badges[b.id]).map((b) => {   // a retired badge shows only if it was earned
       const got = S.passport.badges[b.id];
       return h('div', { class: 'badge2' + (got ? ' got' : '') }, h('span', { class: 'bi', html: icons[b.icon](56) }), h('strong', {}, L(b.name)), h('small', {}, got ? t('pEarned') + ' · ' + new Date(got).toLocaleDateString(S.lang === 'es' ? 'es-US' : 'en-US', { month: 'short', day: 'numeric' }) : L(b.desc)));
     })));

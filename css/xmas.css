@@ -1,0 +1,84 @@
+/* ===== Christmas look (Nov 30 2026): red and green colors, twinkling string lights under the top bar, snow and the countdown corner. =====
+   Everything is scoped to :root[data-xmas="1"], so turning the look off (or Jan 6) puts the normal lab back. js/xmas/theme.js switches it. */
+.xcount, .xlights, .xsnow { display: none; }
+:root[data-xmas="1"] .xcount { display: inline-flex; }
+:root[data-xmas="1"] .xlights, :root[data-xmas="1"] .xsnow { display: block; }
+
+/* ---- colors: Christmas red replaces coral, Christmas green replaces teal, evergreen replaces the dark blue ---- */
+:root[data-xmas="1"] {
+  --bg: #F2F8F0; --ink: #12301F; --muted: #476352; --line: rgba(18,48,31,.2);
+  --coral: #D7312E; --on-coral: #FFFFFF; --teal: #1D7A43; --on-teal: #FFFFFF; --gold: #FFD166;
+  --panel: #DDEFD8; --deep: #0F3B27; --on-deep: #F4FBF1;
+}
+:root[data-xmas="1"][data-theme="night"] {
+  --bg: #0C1F16; --surface: #17352A; --ink: #F4FBF1; --muted: #B7D3C1; --line: rgba(244,251,241,.25);
+  --coral: #FF7568; --on-coral: #1A0D0A; --teal: #5FD08A; --on-teal: #0C1F16; --gold: #FFD166;
+  --panel: #12281D; --deep: #08150F; --on-deep: #F4FBF1;
+}
+:root[data-xmas="1"] .overlay { background: rgba(10,40,26,.64); }
+:root[data-xmas="1"] .h100 i.from { color: #fff; }
+
+/* ---- the top bar: candy-cane stripe, a Santa hat on the logo ---- */
+:root[data-xmas="1"] .hud::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 9px; pointer-events: none; border-top: 2px solid var(--ink); background: repeating-linear-gradient(-45deg, #E5322D 0 9px, #FFFFFF 9px 18px); }
+:root[data-xmas="1"] .hud .brand > span { position: relative; }
+:root[data-xmas="1"] .hud .brand > span::after { content: ""; position: absolute; left: -9px; top: -11px; width: 36px; height: 32px; transform: rotate(-14deg); background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 36'%3E%3Cpath d='M6 30C8 12 20 4 34 8C30 14 30 22 33 30Z' fill='%23D7312E' stroke='%2312301F' stroke-width='2' stroke-linejoin='round'/%3E%3Crect x='3' y='27' width='33' height='8' rx='4' fill='%23fff' stroke='%2312301F' stroke-width='2'/%3E%3Ccircle cx='34' cy='9' r='4.5' fill='%23fff' stroke='%2312301F' stroke-width='2'/%3E%3C/svg%3E") center / contain no-repeat; pointer-events: none; }
+:root[data-xmas="1"] #screen { padding-top: 30px; }
+
+/* ---- string lights hanging from the top bar ---- */
+.xlights { position: absolute; left: 0; right: 0; top: 100%; margin-top: 3px; height: 34px; overflow: hidden; pointer-events: none; z-index: 1; }
+.xlights .xl { position: absolute; left: 0; top: 0; max-width: none; }
+.xl .a, .xl .b, .xl .c { animation: xltw 1.8s ease-in-out infinite; }
+.xl .b { animation-delay: -.6s; } .xl .c { animation-delay: -1.2s; }
+@keyframes xltw { 0%, 100% { opacity: 1; } 50% { opacity: .35; } }
+
+/* ---- snow ---- */
+.xsnow { position: fixed; top: 0; left: 0; right: 0; bottom: 0; z-index: 9; pointer-events: none; overflow: hidden; }
+.xsnow i { position: absolute; top: -24px; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-10 -10 20 20'%3E%3Cg fill='none' stroke='%238DB9E8' stroke-width='1.7' stroke-linecap='round'%3E%3Cpath d='M0,-8V8M-6.9,-4L6.9,4M-6.9,4L6.9,-4'/%3E%3Cpath d='M-2.2,-6.3L0,-4.2L2.2,-6.3M-2.2,6.3L0,4.2L2.2,6.3' stroke-width='1.1'/%3E%3C/g%3E%3C/svg%3E") center / contain no-repeat; animation: xfall linear infinite; will-change: transform; }
+:root[data-theme="night"] .xsnow i { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-10 -10 20 20'%3E%3Cg fill='none' stroke='%23E4F0FF' stroke-width='1.7' stroke-linecap='round'%3E%3Cpath d='M0,-8V8M-6.9,-4L6.9,4M-6.9,4L6.9,-4'/%3E%3Cpath d='M-2.2,-6.3L0,-4.2L2.2,-6.3M-2.2,6.3L0,4.2L2.2,6.3' stroke-width='1.1'/%3E%3C/g%3E%3C/svg%3E"); }
+@keyframes xfall { 0% { transform: translate3d(0, 0, 0) rotate(0deg); } 50% { transform: translate3d(22px, 55vh, 0) rotate(180deg); } 100% { transform: translate3d(-12px, 112vh, 0) rotate(360deg); } }
+
+/* ---- the countdown in the top corner ---- */
+.xcount { align-items: center; gap: 8px; min-height: 52px; padding: 2px 16px 2px 8px; border-radius: 16px; border: 3px solid #fff; background: linear-gradient(180deg, #E5453F, #BE2824); color: #fff; box-shadow: 0 0 0 2.5px var(--ink); flex: none; white-space: nowrap; }
+.xcount .xci { width: 38px; height: 38px; border-radius: 50%; background: #fff; display: grid; place-items: center; flex: none; }
+.xcount .xci .ico { width: 30px; height: 30px; }
+.xcount .xct { display: grid; gap: 1px; text-align: left; }
+.xcount .xcl { font: 800 11px/1 var(--font); letter-spacing: .07em; text-transform: uppercase; opacity: .95; }
+.xcount .xcn { font: 400 22px/1.1 var(--font-display); letter-spacing: 0; }
+.xcount[data-last="1"] { animation: xcglow 1.4s ease-in-out infinite; }
+.xcount[data-phase="day"] .xcn { font-size: 20px; }
+@keyframes xcglow { 0%, 100% { box-shadow: 0 0 0 2.5px var(--ink), 0 0 0 rgba(255,209,102,0); } 50% { box-shadow: 0 0 0 2.5px var(--ink), 0 0 16px 4px rgba(255,209,102,.9); } }
+/* Room in the top bar: the week dots step aside first, then (in Spanish, where the name is long) the words "Laboratorio de Max", and on narrower screens the countdown becomes a full-width strip under the buttons. */
+@media (max-width: 1240px) { :root[data-xmas="1"] .week { display: none; } }
+@media (max-width: 1160px) { :root[data-xmas="1"]:lang(es) .hud .brand b { display: none; } }
+@media (max-width: 880px) {
+  :root[data-xmas="1"] .hud { flex-wrap: wrap; }
+  .xcount { order: 9; flex: 1 0 100%; justify-content: center; min-height: 44px; padding: 0 12px 0 8px; border-width: 2.5px; border-radius: 14px; margin: 4px 0 4px; box-shadow: 0 0 0 2px var(--ink); }
+  .xcount .xci { width: 32px; height: 32px; } .xcount .xci .ico { width: 26px; height: 26px; }
+  .xcount .xct { display: flex; align-items: baseline; gap: 10px; } .xcount .xcn { font-size: 21px; }
+}
+/* A phone held sideways is short, so the countdown stays in the bar (just the tree and the time) instead of taking a second row. */
+@media (max-width: 880px) and (min-width: 740px) and (max-height: 520px) and (orientation: landscape) {
+  :root[data-xmas="1"] .hud { flex-wrap: nowrap; }
+  .xcount { order: 0; flex: none; min-height: 44px; margin: 0; }
+  .xcount .xcl { display: none; }
+}
+@media (max-width: 560px) {
+  .xcount { min-height: 40px; margin: 3px 0 4px; padding: 0 10px 0 6px; border-width: 2px; border-radius: 12px; }
+  .xcount .xci { width: 30px; height: 30px; } .xcount .xci .ico { width: 24px; height: 24px; }
+  .xcount .xcn { font-size: 20px; }
+  :root[data-xmas="1"] .hud .brand > span::after { display: none; }
+}
+
+/* ---- Home: tile bands in red, green, gold and ice; the NEW shelf in gold and red ---- */
+:root[data-xmas="1"] .tile[data-k="patterns"] { --tc: #F8CFCB; } :root[data-xmas="1"] .tile[data-k="read"] { --tc: #CDEBCB; }
+:root[data-xmas="1"] .tile[data-k="words"] { --tc: #FFE9A8; } :root[data-xmas="1"] .tile[data-k="hangman"] { --tc: #D6EAF6; }
+:root[data-xmas="1"] .tile[data-k="quiz"] { --tc: #F8CFCB; } :root[data-xmas="1"] .tile[data-k="stands"] { --tc: #CDEBCB; }
+:root[data-xmas="1"] .tile[data-k="ball"] { --tc: #FFE9A8; } :root[data-xmas="1"] .tile[data-k="chores"] { --tc: #F8CFCB; }
+:root[data-xmas="1"] .tile[data-k="world"] { --tc: #D6EAF6; } :root[data-xmas="1"] .tile[data-k="passport"] { --tc: #CDEBCB; }
+:root[data-xmas="1"] .newshelf { background: linear-gradient(135deg, #FFE7A3, #F6B8B0); }
+:root[data-xmas="1"][data-theme="night"] .newshelf { background: linear-gradient(135deg, #8E2A2A, #1F6B3F); }
+
+@media (prefers-reduced-motion: reduce) {
+  .xl .a, .xl .b, .xl .c, .xcount[data-last="1"] { animation: none; }
+  .xsnow { display: none !important; }
+}

@@ -24,7 +24,7 @@ addStrings({
     ofNeedsNetH: 'What needs internet',
     ofNeeds1: 'Read It Loud: the iPad cannot hear Max without internet. Use “A grown-up listens” instead.',
     ofNeeds2: 'The world map’s satellite pictures. The map still shows a simple offline map.',
-    ofNeeds3: 'Everything else works: quizzes, games, stands, Home Jobs, Learning about Boise, pearls and points.',
+    ofNeeds3: 'Everything else works: quizzes, games, stands, Home Jobs, Christmas fun, pearls and points.',
     ofBack: 'When you are back online the lab quietly refreshes itself with any updates. Max’s progress is never touched.',
   },
   es: {
@@ -47,7 +47,7 @@ addStrings({
     ofNeedsNetH: 'Lo que necesita internet',
     ofNeeds1: 'Read It Loud (Léelo en voz alta): el iPad no puede escuchar a Max sin internet. Usa “Un adulto escucha”.',
     ofNeeds2: 'Las imágenes satelitales del mapa mundial. El mapa muestra un mapa sencillo sin internet.',
-    ofNeeds3: 'Todo lo demás funciona: preguntas, juegos, puestos, Tareas de casa, Aprender sobre Boise, perlas y puntos.',
+    ofNeeds3: 'Todo lo demás funciona: preguntas, juegos, puestos, Tareas de casa, la Navidad, perlas y puntos.',
     ofBack: 'Cuando vuelvas a tener internet, el laboratorio se actualiza solo. El progreso de Max nunca se toca.',
   },
 });

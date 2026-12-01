@@ -2,14 +2,13 @@
 // Code and data are fetched fresh when online (so updates show on the next open) and fall back to the saved copy offline;
 // pictures and sounds come from the saved copy and refresh in the background. Map tiles and other sites are never cached here.
 // The Grown-up corner asks this worker how much is saved ({type:'status'}) and can ask it to save the rest ({type:'fill'}).
-const CACHE = 'mll2-v32';
-const CORE = ['./', 'index.html', 'manifest.webmanifest', 'css/lab.css', 'css/base.css', 'css/quiz.css', 'css/games.css', 'css/stands.css', 'css/world.css', 'css/misc.css', 'css/baseball.css', 'css/chores.css', 'css/play.css', 'css/boise.css',
+const CACHE = 'mll2-v33';
+const CORE = ['./', 'index.html', 'manifest.webmanifest', 'css/lab.css', 'css/base.css', 'css/quiz.css', 'css/games.css', 'css/stands.css', 'css/world.css', 'css/misc.css', 'css/baseball.css', 'css/chores.css', 'css/play.css', 'css/xmas.css',
   'js/boot.js', 'js/core/dom.js', 'js/core/store.js', 'js/core/i18n.js', 'js/core/device.js', 'js/core/icons.js', 'js/core/audio.js', 'js/core/offline.js', 'js/core/economy.js', 'js/core/router.js', 'js/core/badges.js', 'js/screens/home.js', 'icons/fathom.svg', 'icons/apple-touch-icon.png'];
-/* ALL-FILES:start (written by tools/make-precache.mjs: 230 files, 11.3 MB) */
+/* ALL-FILES:start (written by tools/make-precache.mjs: 229 files, 11.2 MB) */
 const ALL = [
   "css/base.css",
   "css/baseball.css",
-  "css/boise.css",
   "css/chores.css",
   "css/games.css",
   "css/lab.css",
@@ -18,7 +17,7 @@ const ALL = [
   "css/quiz.css",
   "css/stands.css",
   "css/world.css",
-  "data/boise.js",
+  "css/xmas.css",
   "data/facts.js",
   "data/land.js",
   "data/packs.js",
@@ -180,7 +179,6 @@ const ALL = [
   "index.html",
   "js/baseball/engine.js",
   "js/baseball/field.js",
-  "js/boise/scenes.js",
   "js/boot.js",
   "js/core/audio.js",
   "js/core/badges.js",
@@ -205,7 +203,6 @@ const ALL = [
   "js/read/match.js",
   "js/read/mictest.js",
   "js/screens/baseball.js",
-  "js/screens/boise.js",
   "js/screens/checkin.js",
   "js/screens/chores.js",
   "js/screens/credits.js",
@@ -236,6 +233,8 @@ const ALL = [
   "js/stands/sims.js",
   "js/stands/upgrade-text.js",
   "js/world/tilemap.js",
+  "js/xmas/theme.js",
+  "js/xmas/time.js",
   "manifest.webmanifest"
 ];
 /* ALL-FILES:end */

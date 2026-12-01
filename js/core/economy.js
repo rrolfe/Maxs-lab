@@ -18,9 +18,6 @@ export const REWARD = {
   pat: { core: 3, twist: 5, runDone: 5, perfect: 5, firstToday: 10 },
   // Read It Loud: a fact read aloud is worth more the longer it is (easy ~15 s, medium ~25 s, hard ~40 s). Each fact pays once.
   read: { tier: { 1: 4, 2: 5, 3: 7 }, firstToday: 10, catDone: 15 },
-  // Learning about Boise: each place pays once. place = for reading about it (paid with the quiz), quiz = pays like any 3-choice question (half on a second try), firstToday = first place of the day, catDone = every place in one topic.
-  // About 1.5 minutes a place => ~12 a minute. Wrong answers cost nothing here (the facts are right on the screen).
-  boise: { place: 8, quiz: 6, firstToday: 5, catDone: 15 },
 };
 
 /** What a hint costs when Max chooses to take it (Rob, Nov 20: he was tapping Peek every time). Word Search: 3 pearls a peek, only in a puzzle that pays pearls. */

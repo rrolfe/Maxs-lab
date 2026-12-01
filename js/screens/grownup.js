@@ -8,6 +8,7 @@ import { go } from '../core/router.js';
 import { TOPIC_META } from '../quiz/missions.js';
 import { timeNodes, suggestNodes, progressNodes } from './grownup-extra.js';
 import { newGameNodes } from './grownup-new.js';
+import { refreshXmas } from '../xmas/theme.js';
 import { offlineNodes } from './grownup-offline.js';
 import { resetNodes } from './grownup-reset.js';
 import { speak, stopSpeaking, listVoices, pickVoice, voiceQuality, setVoice } from '../core/audio.js';
@@ -155,7 +156,8 @@ async function build(root) {
   const limSel = h('select', { class: 'textin', onchange: (e) => { S.settings.dailyLimit = +e.target.value; save(); } }, [[0, t('gNone')], [15, '15 min'], [20, '20 min'], [30, '30 min'], [45, '45 min'], [60, '60 min']].map(([v, l]) => h('option', { value: v, selected: (S.settings.dailyLimit || 0) === v }, l)));
   const bed = textin({ type: 'time', value: S.settings.bedtime || '19:30', onchange: (e) => { S.settings.bedtime = e.target.value; save(); } });
   const big = h('div', { class: 'seg2' }, [[false, 'gOff'], [true, 'gOn']].map(([v, k]) => h('button', { 'aria-pressed': String(!!S.bigText === v), onclick: (e) => { S.bigText = v; save(); document.documentElement.dataset.big = v ? '1' : '0'; e.currentTarget.parentNode.querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', String(b === e.currentTarget))); } }, t(k))));
-  const limits = section(t('gLimits'), field(t('gDaily'), limSel), field(t('gBed'), bed), field(t('gBig'), big));
+  const xmasSeg = h('div', { class: 'seg2' }, [['auto', 'gXmasAuto'], ['on', 'gXmasOn'], ['off', 'gXmasOff']].map(([v, k]) => h('button', { 'aria-pressed': String((S.settings.xmas || 'auto') === v), onclick: (e) => { S.settings.xmas = v; save(); refreshXmas(); e.currentTarget.parentNode.querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', String(b === e.currentTarget))); } }, t(k))));
+  const limits = section(t('gLimits'), field(t('gDaily'), limSel), field(t('gBed'), bed), field(t('gBig'), big), field(t('gXmasH'), xmasSeg), h('p', { class: 'muted small' }, t('gXmasNote')));
 
   // ----- voice
   const voiceSel = h('select', { class: 'textin', 'aria-label': t('gVoice'), onchange: (e) => { setVoice(S.lang, e.target.value); } });

@@ -8,7 +8,7 @@ const { chromium, devices } = require(process.env.PW_PATH || require('path').joi
 const BASE = process.env.LAB_URL || 'http://127.0.0.1:8767/';
 let fails = 0; const ok = (c, m) => { console.log((c ? 'PASS ' : 'FAIL ') + m); if (!c) fails++; };
 const device = process.argv[2] || 'ipad';
-const ROUTES = ['home', 'quiz', 'patterns', 'read', 'boise', 'words', 'hangman', 'baseball', 'chores', 'checkin', 'stands', 'stands/lemonade', 'stands/icecream', 'stands/snack', 'world', 'passport', 'grownup', 'credits'];
+const ROUTES = ['home', 'quiz', 'patterns', 'read', 'words', 'hangman', 'baseball', 'chores', 'checkin', 'stands', 'stands/lemonade', 'stands/icecream', 'stands/snack', 'world', 'passport', 'grownup', 'credits'];
 
 const browser = await chromium.launch();
 const ctx = await browser.newContext(device === 'phone' ? { ...devices['iPhone 13'] } : { ...devices['iPad Pro 11 landscape'] });
@@ -41,20 +41,20 @@ for (const r of ROUTES) {
   if (st.broke || st.screen !== r.split('/')[0] || errors.length > before) bad.push(r + (st.broke ? ' (error screen)' : errors.length > before ? ' (' + errors[errors.length - 1].slice(0, 70) + ')' : ' (not shown)'));
 }
 ok(bad.length === 0, 'every screen opens offline' + (bad.length ? ': ' + bad.join(' | ') : ` (${ROUTES.length} screens)`));
-// pictures: the hero photos, the Boise pictures, the world's places
+// pictures: the hero photos, the world's places
 await page.evaluate(() => { location.hash = '#/passport'; }); await page.waitForTimeout(800);
 const imgs = await page.evaluate(async () => { const out = { ok: 0, bad: 0 }; for (const im of document.images) { if (!im.complete) await new Promise((r) => { im.onload = im.onerror = r; setTimeout(r, 2500); }); (im.naturalWidth ? out.ok++ : out.bad++); } return out; });
 ok(imgs.bad === 0, `passport pictures all load offline (${imgs.ok} ok, ${imgs.bad} missing)`);
 // a sample of every kind of file the lab uses
-const files = await page.evaluate(async () => { const all = ['data/boise.js', 'data/people.js', 'data/places.js', 'data/facts.js', 'data/questions.en.js', 'data/questions.es.js', 'data/land.js', 'data/packs.js', 'data/placeqs.js', 'img/people/' + 'x', 'icons/icon-192.png', 'manifest.webmanifest']; const res = []; for (const f of all) { if (f.endsWith('/x')) continue; try { const r = await fetch(f); res.push([f, r.ok]); } catch { res.push([f, false]); } } return res; });
+const files = await page.evaluate(async () => { const all = ['data/people.js', 'data/places.js', 'data/facts.js', 'data/questions.en.js', 'data/questions.es.js', 'data/land.js', 'data/packs.js', 'data/placeqs.js', 'img/people/' + 'x', 'icons/icon-192.png', 'manifest.webmanifest']; const res = []; for (const f of all) { if (f.endsWith('/x')) continue; try { const r = await fetch(f); res.push([f, r.ok]); } catch { res.push([f, false]); } } return res; });
 ok(files.every(([, k]) => k), 'data files load offline' + (files.some(([, k]) => !k) ? ': missing ' + files.filter(([, k]) => !k).map(([f]) => f).join(', ') : ` (${files.length} checked)`));
 
 // every single file the service worker is told to save must really be saved (this is the whole lab, not a sample)
 const ALLFILES = JSON.parse(execSync(`node -e "const s=require('fs').readFileSync('sw.js','utf8');console.log(JSON.stringify(JSON.parse(s.match(/const ALL = (\\[[\\s\\S]*?\\]);/)[1])))"`, { cwd: new URL('../../', import.meta.url).pathname }).toString());
 const missing = await page.evaluate(async (list) => { const bad = []; for (const f of list) { const r = await fetch(f).catch(() => null); if (!r || !r.ok) bad.push(f); } return bad; }, ALLFILES);
 ok(missing.length === 0, `all ${ALLFILES.length} files are saved on the device` + (missing.length ? ': missing ' + missing.slice(0, 5).join(', ') : ''));
-// real pictures on screen: Boise places and the people photos
-for (const r of ['boise', 'passport', 'chores']) {
+// real pictures on screen: the world's places and the people photos
+for (const r of ['passport', 'chores']) {
   await page.evaluate((r) => { location.hash = '#/' + r; }, r); await page.waitForTimeout(900);
   const pics = await page.evaluate(async () => { const out = { ok: 0, bad: 0 }; for (const im of document.images) { if (!im.complete) await new Promise((r) => { im.onload = im.onerror = r; setTimeout(r, 2500); }); if (im.naturalWidth > 0) out.ok++; else out.bad++; } return out; });
   ok(pics.bad === 0, `${r}: pictures on screen load offline (${pics.ok} ok, ${pics.bad} broken)`);
