@@ -12,6 +12,7 @@ addStrings({
     newShelf: 'New in Max’s Lab!', newShelfNote: 'Try them. They are brand new!', newTag: 'NEW', betaTag: 'BETA', newPlay: 'Play!',
     newPatDesc: 'Number puzzles with surprise twists. Win critter cards!', newReadDesc: 'Pick a topic and read a cool fact out loud. {The} listens!',
     tileXmas: 'Christmas Fact Calendar', tileXmasSub: 'Why is there a star on the tree? Open a door and find out!', newXmasDesc: 'Open a door for a fun Christmas fact. Answer one question and win pearls!',
+    tileSled: 'Sled Race', tileSledSub: 'Race, jump, splat!', newSledDesc: 'Race down the hill! Steer through the gates, fly off ramps, grab gifts and splat the other sledders.',
     tileSnow: 'Snowball Fight', tileSnowSub: 'Aim, throw, answer!', newSnowDesc: 'Pull back, aim and splat the sign with the right answer. Beat Sir Snowdrift!',
   },
   es: {
@@ -19,6 +20,7 @@ addStrings({
     newShelf: '¡Nuevo en el Laboratorio de Max!', newShelfNote: '¡Pruébalos! ¡Son nuevecitos!', newTag: 'NUEVO', betaTag: 'BETA', newPlay: '¡Jugar!',
     newPatDesc: 'Rompecabezas de números con giros sorpresa. ¡Gana cartas de criaturas!', newReadDesc: 'Elige un tema y lee en voz alta un dato genial. ¡{The} escucha!',
     tileXmas: 'Calendario de datos de Navidad', tileXmasSub: '¿Por qué hay una estrella en el árbol? ¡Abre una puerta y descúbrelo!', newXmasDesc: 'Abre una puerta y lee un dato divertido de Navidad. ¡Responde una pregunta y gana perlas!',
+    tileSled: 'Carrera de trineos', tileSledSub: '¡Corre, salta, pum!', newSledDesc: '¡Corre colina abajo! Pasa por las puertas, vuela en las rampas, recoge regalos y lanza bolas de nieve a los demás.',
     tileSnow: 'Guerra de bolas de nieve', tileSnowSub: '¡Apunta, lanza, responde!', newSnowDesc: 'Jala, apunta y pega al letrero con la respuesta correcta. ¡Vence a Sir Ventisca!',
   },
 });
@@ -96,7 +98,7 @@ export function rollCard(firstTry, total, r = Math.random) {
 }
 
 // ---------------------------------------------------------------- the Home "NEW" shelf
-export const NEW_GAMES = ['snow', 'xmas', 'patterns', 'read'];     // newest first: the Christmas Fact Calendar sits at the top of the shelf
+export const NEW_GAMES = ['sled', 'snow', 'xmas', 'patterns', 'read'];     // newest first: the Christmas Fact Calendar sits at the top of the shelf
 export const XMAS_TOTAL = 24;
 export const NEW_TRIES = 3;                       // a NEW card goes away after he has finished the game this many times
 const NEW_TRIES_FOR = { xmas: 6 };               // the Fact Calendar has 24 doors, so it stays NEW until he has opened 6 of them (a game can need more than 3 finishes: { key: n })

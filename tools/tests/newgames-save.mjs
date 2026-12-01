@@ -17,7 +17,7 @@ const snap = () => page.evaluate(() => { const S = window.__lab.S; return { pear
 await page.waitForSelector('.hub');
 const before = await snap();
 ok(before.pearls.balance === 321 && before.pearls.earned === 900 && before.stands.lemonade.bank === 777 && before.stamps.paris === 1, 'old values are there after loading');
-ok(await page.locator('.newshelf .newcard').count() === 3, 'the NEW shelf shows for an old save (Christmas Fact Calendar, Number Patterns, Read It Loud)');
+ok(await page.locator('.newshelf .newcard').count() === 3, 'the NEW shelf shows for an old save (the three newest games: Sled Race, Snowball Fight, Christmas Fact Calendar)');
 ok(before.read.done === 0 && before.patterns.runs === 0 && before.read.cfg.strict === 1 && before.read.cfg.listen === 'auto', 'new games start with clean defaults');
 
 ok(await page.evaluate(() => { const b = window.__lab.S.boise; return !!b && Object.keys(b.done).length === 0 && Object.keys(b.cats).length === 0; }), 'the old Boise save slot is still there and empty for an old save (kept so nothing is lost)');

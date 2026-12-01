@@ -1,0 +1,47 @@
+/* Sled Race (Nov 30 2026). The picture, the bars and the results card share the Snowball Fight styles (snow.css); this file adds the buttons under the picture. */
+.slMenuTop { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); gap: 16px; align-items: center; }
+.slMenuTop .sfHeroBox { margin: 0; max-width: none; }
+.slSub { margin: 0 0 8px; font-size: 20px; font-weight: 800; line-height: 1.25; }
+.slHow { margin: 0; padding: 8px 14px 8px 32px; font-size: 17px; line-height: 1.3; background: var(--panel); border-radius: 14px; border: 2.5px solid var(--ink); } .slHow li { margin: 3px 0; }
+.sfNote { margin: 8px 2px 0; min-height: 24px; font-size: 18px; font-weight: 700; color: var(--muted); }
+.sf .sfEndBtns .btn, .sf .sfEndBtns .btn.big { margin: 0; }
+.slGoBar { position: -webkit-sticky; position: sticky; bottom: 0; z-index: 6; margin-top: 6px; padding: 10px 0 12px; text-align: center; background: linear-gradient(0deg, var(--bg, #f3f7f1) 72%, rgba(243,247,241,0)); }
+.slGoBar .btn.big { margin: 0 auto; }
+/* the question that sits on top of the picture while a quiz gate is coming */
+.slQ { position: absolute; top: 2.2%; left: 19%; right: 19%; z-index: 3; padding: 5px 12px 6px; border-radius: 14px; border: 3px solid #ffd24a; background: rgba(18,53,31,.94); color: #fff; text-align: center; pointer-events: none; }
+.slQ[hidden] { display: none; }
+.slQ strong { display: block; font-size: 15px; font-size: max(15px, calc(26px * var(--u, .9))); line-height: 1.15; }
+.slQ small { display: block; margin-top: 2px; color: #ffd24a; font-weight: 800; font-size: 11px; font-size: max(11px, calc(14px * var(--u, .9))); }
+.slWrap { width: 100%; width: min(100%, max(300px, calc((100vh - 335px) * 1.7778))); width: min(100%, max(300px, calc((100svh - 335px) * 1.7778))); margin: 0 auto; }
+.slPad { display: flex; justify-content: space-between; align-items: stretch; gap: 14px; width: 100%; width: min(100%, max(300px, calc((100vh - 335px) * 1.7778))); margin: 10px auto 0; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; touch-action: none; }
+.slPadL, .slPadR { display: flex; gap: 14px; }
+.slBtn { all: unset; box-sizing: border-box; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 8px; min-width: 92px; height: 84px; padding: 0 20px; border-radius: 22px; border: 4px solid #12351f; background: #ffffff; color: #12351f; font: 900 26px/1 var(--font); box-shadow: 0 6px 0 #12351f; touch-action: none; -webkit-tap-highlight-color: transparent; }
+.slBtn.down { transform: translateY(5px); box-shadow: 0 1px 0 #12351f; }
+.slL, .slR { min-width: 126px; font-size: 44px; background: #dff0ff; }
+.slT { min-width: 150px; background: #fff3c4; }
+.slI { min-width: 170px; background: #ffe0dc; flex-direction: row; font-size: 22px; }
+.slItemIco { width: 48px; height: 48px; flex: none; display: none; } .slI.ready .slItemIco { display: block; }
+.slT.ready, .slI.ready { animation: slPulse .7s ease-in-out infinite alternate; background: #ffd24a; }
+@keyframes slPulse { from { transform: scale(1); } to { transform: scale(1.06); } }
+@media (prefers-reduced-motion: reduce) { .slT.ready, .slI.ready { animation: none; outline: 4px solid #e0463a; } }
+.slEnd .slCols { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; align-items: start; text-align: left; }
+.slStand { list-style: none; margin: 4px 0; padding: 0; display: grid; gap: 4px; }
+.slStand li { display: grid; grid-template-columns: 34px 1fr auto; align-items: center; gap: 6px; padding: 3px 10px; border-radius: 10px; background: var(--panel); font-weight: 700; font-size: 17px; }
+.slStand li.me { background: var(--gold); color: #10303B; font-weight: 900; }
+.slStand .slTm { font-family: ui-monospace, Menlo, monospace; }
+@media (max-width: 700px) { .slMenuTop { grid-template-columns: 1fr; } }
+@media (max-width: 560px) { .slBtn { min-width: 72px; height: 70px; font-size: 20px; padding: 0 10px; } .slL, .slR { min-width: 84px; font-size: 34px; } .slT { min-width: 108px; } .slI { min-width: 120px; font-size: 18px; } .slPadL, .slPadR { gap: 8px; } .slEnd .slCols { grid-template-columns: 1fr; } }
+/* a phone held sideways: picture on the left; the bar, the buttons and the question on the right */
+@media (orientation: landscape) and (max-height: 520px) {
+  .slPlaying { display: grid; grid-template-columns: auto minmax(0, 1fr); grid-template-rows: auto auto 1fr; column-gap: 12px; align-items: start; }
+  .slPlaying .sfWrap { grid-column: 1; grid-row: 1 / span 3; width: min(calc((100vh - 102px) * 1.7778), 62vw); width: min(calc((100svh - 102px) * 1.7778), 62vw); margin: 0; }
+  .slPlaying .sfBar { grid-column: 2; grid-row: 1; }
+  .slPlaying .slPad { grid-column: 2; grid-row: 2; flex-direction: column; width: 100%; margin: 0; gap: 8px; }
+  .slPlaying .slPadL, .slPlaying .slPadR { gap: 8px; } .slPlaying .slBtn { flex: 1; height: 54px; min-width: 0; font-size: 18px; padding: 0 6px; } .slPlaying .slL, .slPlaying .slR { font-size: 30px; }
+  .slPlaying .sfRotate { display: none; }
+  .slQ.slQside { position: static; grid-column: 2; grid-row: 3; margin-top: 8px; padding: 6px 10px 7px; border-width: 2.5px; text-align: left; }
+  .slQ.slQside strong { font-size: 15px; } .slQ.slQside small { display: none; }
+  /* the start screen is shorter: the how-to list goes, the picture and the words sit side by side */
+  .slHow, .slMenuTop .sfHeroBox { display: none; } .slMenuTop { display: block; } .slSub { font-size: 16px; margin: 0 0 4px; }
+  .sfTop { margin: 0 0 6px; } .sfTop h1 { font-size: 26px; }
+}

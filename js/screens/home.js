@@ -37,6 +37,7 @@ export function mount(el) {
     h('span', { class: 'xfban', html: banner() }), stillNew('xmas') ? h('span', { class: 'badge' }, t('newTag')) : (xmasDone ? h('span', { class: 'badge' }, xmasDone + '/' + XMAS_TOTAL) : null),
     h('span', { class: 'xftext' }, h('strong', {}, t('tileXmas')), h('span', { class: 'sub' }, t('tileXmasSub'))));
   const tiles = [
+    ['sled', 'sled', t('tileSled'), t('tileSledSub'), '/sled', newTag('sled')],
     ['snow', 'snowball', t('tileSnow'), t('tileSnowSub'), '/snow', newTag('snow')],
     ['patterns', 'patterns', t('tilePatterns'), t('tilePatternsSub'), '/patterns', newTag('patterns')],
     ['read', 'mic', t('tileRead'), t('tileReadSub'), '/read', newTag('read')],
@@ -54,7 +55,7 @@ export function mount(el) {
       h('strong', {}, title), h('span', { class: 'sub' }, sub)));
 
   // The NEW shelf: the two newest games, right under the greeting, until each has been finished a few times (then only the hub tiles remain).
-  const NEWCARD = { snow: ['snowball', 'tileSnow', 'newSnowDesc', '/snow'], xmas: ['tree', 'tileXmas', 'newXmasDesc', '/xmas'], patterns: ['patterns', 'tilePatterns', 'newPatDesc', '/patterns'], read: ['mic', 'tileRead', 'newReadDesc', '/read'] };
+  const NEWCARD = { sled: ['sled', 'tileSled', 'newSledDesc', '/sled'], snow: ['snowball', 'tileSnow', 'newSnowDesc', '/snow'], xmas: ['tree', 'tileXmas', 'newXmasDesc', '/xmas'], patterns: ['patterns', 'tilePatterns', 'newPatDesc', '/patterns'], read: ['mic', 'tileRead', 'newReadDesc', '/read'] };
   const fresh = NEW_GAMES.filter(stillNew).slice(0, 3);   // never more than the three newest
   const shelf = fresh.length ? h('section', { class: 'newshelf', 'aria-label': t('newShelf') },
     h('div', { class: 'nshead' }, h('span', { 'aria-hidden': 'true', style: { fontSize: '34px', lineHeight: 1 } }, '✨'), h('h2', {}, t('newShelf')), h('span', { class: 'nsnote' }, t('newShelfNote'))),

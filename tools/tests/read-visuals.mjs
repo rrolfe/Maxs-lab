@@ -36,7 +36,7 @@ for (const device of devs) for (const lang of langs) for (const theme of themes)
   await over('home (shelf)');
   if (!(await page.locator('.newshelf .newcard').count() === 3)) bad('home: expected three NEW cards');
   // Home without the shelf (the two games played three times)
-  await page.evaluate(() => { const S = window.__lab.S; S.newSeen = { xmas: 6, patterns: 3, read: 3 }; });
+  await page.evaluate(() => { const S = window.__lab.S; S.newSeen = { sled: 3, snow: 3, xmas: 6, patterns: 3, read: 3 }; });
   await page.goto(BASE + '#/quiz'); await page.waitForTimeout(500); await page.goto(BASE + '#/home'); await page.waitForSelector('.hub'); await page.waitForTimeout(300);
   if (await page.locator('.newshelf').count()) bad('home: shelf should be gone after three plays of each');
   await over('home (no shelf)');

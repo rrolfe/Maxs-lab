@@ -11,7 +11,9 @@ import { DOORS, CATS as XCATS } from '../../data/xmas.js';
 
 addStrings({
   en: {
-    gNew: 'New: Snowball Fight, Christmas Fact Calendar, Number Patterns and Read It Loud',
+    gNew: 'New: Sled Race, Snowball Fight, Christmas Fact Calendar, Number Patterns and Read It Loud',
+    gSlH: 'Sled Race', gSlStats: '{n} races · {w} wins · {p} podium finishes · {t} tricks · quiz gates {r} of {q} right ({pc}%)', gSlNone: 'Not raced yet.',
+    gSlWhy: 'A downhill race against five computer sledders: steer through slalom gates, jump ramps, grab gifts and throw snowballs. At the quiz gates he drives through the lane with the right answer; a wrong lane only costs a little speed and never any pearls.',
     gSnRanks: ['Snow Rookie', 'Snowball Slinger', 'Snowball Ace', 'Snow Captain', 'Snow Legend', 'Snow Master'],
     gSnH: 'Snowball Fight', gSnStats: '{g} games · boss beaten {b} times · {r} right answers ({p}% on the first try) · rank: {k}', gSnNone: 'Not played yet.',
     gSnWhy: 'An aim-and-throw quiz game: each sign holds an answer, using the quiz’s own questions (they adapt to his level and are never repeated) plus fresh math. A wrong sign costs a heart and never pearls; nothing is taken away.',
@@ -30,7 +32,9 @@ addStrings({
     gReadCats: 'Facts read by topic',
   },
   es: {
-    gNew: 'Nuevo: Guerra de bolas de nieve, Calendario de datos de Navidad, Patrones de números y Lee en voz alta',
+    gNew: 'Nuevo: Carrera de trineos, Guerra de bolas de nieve, Calendario de datos de Navidad, Patrones de números y Lee en voz alta',
+    gSlH: 'Carrera de trineos', gSlStats: '{n} carreras · {w} victorias · {p} podios · {t} trucos · puertas de preguntas {r} de {q} correctas ({pc}%)', gSlNone: 'Todavía no ha corrido.',
+    gSlWhy: 'Una carrera cuesta abajo contra cinco trineos de la computadora: pasa por las puertas de eslalon, salta rampas, recoge regalos y lanza bolas de nieve. En las puertas de preguntas pasa por el carril con la respuesta correcta; un carril equivocado solo le quita un poco de velocidad y nunca perlas.',
     gSnRanks: ['Novato de la nieve', 'Lanzabolas', 'As de la nieve', 'Capitán de la nieve', 'Leyenda de la nieve', 'Maestro de la nieve'],
     gSnH: 'Guerra de bolas de nieve', gSnStats: '{g} juegos · jefe vencido {b} veces · {r} respuestas correctas ({p}% al primer intento) · rango: {k}', gSnNone: 'Todavía no ha jugado.',
     gSnWhy: 'Un juego de puntería y preguntas: cada letrero tiene una respuesta, con las preguntas de las misiones (se adaptan a su nivel y no se repiten) y matemáticas nuevas. Un letrero equivocado cuesta un corazón y nunca perlas; no se quita nada.',
@@ -106,5 +110,10 @@ export function newGameNodes() {
   const sn = [h('h3', {}, t('gSnH')),
     SN.games ? h('p', {}, t('gSnStats', { g: SN.games, b: SN.bosses || 0, r: SN.right || 0, p: SN.rounds ? Math.round((100 * (SN.first || 0)) / SN.rounds) : 0, k: Array.isArray(ranks) ? ranks[Math.min(ranks.length - 1, SN.rank || 0)] : '' })) : h('p', { class: 'muted' }, t('gSnNone')),
     h('p', { class: 'muted small' }, t('gSnWhy'))];
-  return [...sn, ...xm, ...pat, ...rd];
+  // ----- Sled Race
+  const SL = S.sled || {};
+  const sl = [h('h3', {}, t('gSlH')),
+    SL.races ? h('p', {}, t('gSlStats', { n: SL.races, w: SL.wins || 0, p: SL.podiums || 0, t: SL.tricks || 0, r: SL.qRight || 0, q: SL.qSeen || 0, pc: SL.qSeen ? Math.round((100 * (SL.qRight || 0)) / SL.qSeen) : 0 })) : h('p', { class: 'muted' }, t('gSlNone')),
+    h('p', { class: 'muted small' }, t('gSlWhy'))];
+  return [...sl, ...sn, ...xm, ...pat, ...rd];
 }

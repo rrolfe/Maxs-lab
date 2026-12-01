@@ -5,7 +5,7 @@ const { chromium, devices } = require(process.env.PW_PATH || require('path').joi
 export const BASE = process.env.LAB_URL || 'http://127.0.0.1:8767/';
 export async function open({ device = 'ipad-land', lang = 'en', theme = 'day', state = null, cookies = null, standalone = false, init = null } = {}) {
   const browser = await chromium.launch();
-  const ctxOpts = device === 'ipad-land' ? { ...devices['iPad Pro 11 landscape'] } : device === 'phone' ? { ...devices['iPhone 13'] } : device === 'ipad-old' ? { viewport: { width: 1024, height: 768 }, hasTouch: true, isMobile: true, deviceScaleFactor: 2 } : { viewport: { width: 834, height: 1194 }, hasTouch: true, isMobile: true, deviceScaleFactor: 1 };
+  const ctxOpts = device === 'ipad-land' ? { ...devices['iPad Pro 11 landscape'] } : device === 'phone' ? { ...devices['iPhone 13'] } : device === 'phone-land' ? { ...devices['iPhone 13 landscape'] } : device === 'ipad-old' ? { viewport: { width: 1024, height: 768 }, hasTouch: true, isMobile: true, deviceScaleFactor: 2 } : { viewport: { width: 834, height: 1194 }, hasTouch: true, isMobile: true, deviceScaleFactor: 1 };
   ctxOpts.serviceWorkers = 'block';
   const ctx = await browser.newContext(ctxOpts);
   if (cookies) await ctx.addCookies(cookies);       // what iOS copies into a new Home Screen icon

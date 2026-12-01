@@ -57,7 +57,7 @@ async function answer(page, id, { wrong = 0, lang = 'en', keepOpen = false } = {
   const home = await page.evaluate(() => { const hub = document.querySelector('.hub'); const w = hub?.firstElementChild; return { first: w?.getAttribute('data-k'), wide: w?.classList.contains('wide'), art: !!w?.querySelector('svg'), title: w?.querySelector('strong')?.textContent, badge: w?.querySelector('.badge')?.textContent, shelf: [...document.querySelectorAll('.newshelf .newcard')].map((c) => c.getAttribute('data-k')) }; });
   ok(home.first === 'xmas' && home.wide && home.art && home.title === 'Christmas Fact Calendar', 'Home: the wide Christmas Fact Calendar card is the first thing in the hub, with its picture');
   ok(home.badge === 'NEW', 'Home: it says NEW');
-  ok(home.shelf.join() === 'xmas,patterns,read', 'Home: the NEW shelf shows the calendar first, then Number Patterns and Read It Loud (' + home.shelf.join() + ')');
+  ok(home.shelf.join() === 'sled,snow,xmas', 'Home: the NEW shelf shows the three newest: Sled Race, Snowball Fight, then the calendar (' + home.shelf.join() + ')');
   await page.click('.hub .tile.wide'); await page.waitForSelector('.xf-grid');
   ok((await page.evaluate(() => location.hash)) === '#/xmas', 'tapping the card opens the calendar');
   ok((await page.locator('.xf-card').count()) === 24, 'the calendar shows 24 doors');
@@ -117,7 +117,7 @@ async function answer(page, id, { wrong = 0, lang = 'en', keepOpen = false } = {
   ok(/24 of 24 doors opened/.test(await page.locator('.xf-prog').textContent()) && /Christmas Expert/.test(await page.locator('.xf-prog').textContent()), 'the top says 24 of 24 and Christmas Expert');
   await page.goto(BASE + '#/home'); await page.waitForSelector('.hub'); await page.waitForTimeout(200);
   const h2 = await page.evaluate(() => ({ shelf: [...document.querySelectorAll('.newshelf .newcard')].map((c) => c.getAttribute('data-k')).join(), badge: document.querySelector('.hub .tile.wide .badge')?.textContent }));
-  ok(h2.shelf === 'patterns,read' && h2.badge === '24/24', 'Home: after six doors the NEW card steps aside and the wide card shows 24/24 (' + JSON.stringify(h2) + ')');
+  ok(h2.shelf === 'sled,snow,patterns' && h2.badge === '24/24', 'Home: after six doors the NEW card steps aside and the wide card shows 24/24 (' + JSON.stringify(h2) + ')');
 
   // the answers are shuffled
   await page.goto(BASE + '#/xmas'); await page.waitForSelector('.xf-grid');
